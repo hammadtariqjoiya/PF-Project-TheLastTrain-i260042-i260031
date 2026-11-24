@@ -2,3 +2,37 @@
 #include "util.h"
 
 // Movement validation and resource adjustments without structures
+bool isDirectlyConnected(int fromF, int fromR, int toF, int toR,const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],char& outConnType)
+{
+    if (fromF < 0 || fromF >= NUM_FLOORS || toF < 0 || toF >= NUM_FLOORS || fromR < 0 || fromR >= ROOMS_PER_FLOOR || toR < 0 || toR >= ROOMS_PER_FLOOR)
+    return false;
+
+    fromF++;fromR++;toF++;toR++;
+    if (fromF==toF)
+    {
+        if (fromR==toR||toR-fromR!=1&&toR-fromR!=-1) return false;
+        int gap = (fromR < toR ? fromR : toR) - 1;
+        char h = horizontalConn[toF - 1][gap];
+        if (h==' '||h=='#') return false;
+        outConnType=h;
+        return true;
+    }
+    if (fromR==1&&toR==1) 
+    {
+        if ((toF - fromF != 1 && toF - fromF != -1) || (fromF == 3 && toF == 4) || (fromF == 4 && toF == 3))
+            {
+                return false;
+            }
+        else
+            {outConnType='S';return true;}
+    }
+    if (((fromF==1&&toF==2)||(fromF==2&&toF==1))&&(fromR==2||fromR==3)&&(toR==2||toR==3)) {outConnType='1';return true;}
+    if ((fromF==2||fromF==4||fromF==5)&&(toF==2||toF==4||toF==5)&&(fromR==4&&fromR==toR)) {outConnType='2';return true;}
+    return false;
+}
+bool canTraverse(int targetFloor, int targetRoom, char connType,const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,int emergencyTripsLeft, bool lift2Operational);
+void applyResourceDelta(int& energy, int& time, int deltaEnergy, int deltaTime);
+void applyScoreDelta(int& score, int deltaScore);
+bool hasItem(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, char itemSymbol);
+bool addItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, char itemSymbol);
+bool removeItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, char itemSymbol);
