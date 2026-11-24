@@ -30,9 +30,60 @@ bool isDirectlyConnected(int fromF, int fromR, int toF, int toR,const char horiz
     if ((fromF==2||fromF==4||fromF==5)&&(toF==2||toF==4||toF==5)&&(fromR==4&&fromR==toR)) {outConnType='2';return true;}
     return false;
 }
-bool canTraverse(int targetFloor, int targetRoom, char connType,const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,int emergencyTripsLeft, bool lift2Operational);
-void applyResourceDelta(int& energy, int& time, int deltaEnergy, int deltaTime);
-void applyScoreDelta(int& score, int deltaScore);
-bool hasItem(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, char itemSymbol);
-bool addItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, char itemSymbol);
-bool removeItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, char itemSymbol);
+bool canTraverse(int targetFloor, int targetRoom, char connType,const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,int emergencyTripsLeft, bool lift2Operational)
+{
+    if (targetFloor < 0 || targetFloor >= NUM_FLOORS || targetRoom < 0 || targetRoom >= ROOMS_PER_FLOOR)
+    return false;
+    targetFloor++;targetRoom++;
+    if ((connType=='2')&&((emergencyTripsLeft)||(lift2Operational))) return true;
+    if (connType=='L')
+    {
+        for (int i =0;i<inventoryCount;i++)
+            if (inventory[i]==ENT_MASTER_KEY) return true;
+    }
+    if (connType=='S'||connType=='1'||connType=='D'||connType=='W') return true;
+    return false;
+}
+void applyResourceDelta(int& energy, int& time, int deltaEnergy, int deltaTime)
+{
+    energy+=deltaEnergy;
+    energy=clampInt(energy,0,MAX_ENERGY);
+    time+=deltaTime;
+    time=clampInt(time,0,MAX_TIME);
+}
+void applyScoreDelta(int& score, int deltaScore)
+{
+    score+=deltaScore;
+}
+bool hasItem(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, char itemSymbol)
+{
+    for (int i =0;i<inventoryCount;i++)
+        if (inventory[i]==itemSymbol) return true;
+    return false;
+}
+bool addItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, char itemSymbol)
+{
+    if (inventoryCount>=MAX_INVENTORY_CAPACITY) return false;
+    if (hasItem(inventory,inventoryCount,itemSymbol)) return false;
+    inventory[inventoryCount] = itemSymbol;
+    inventoryCount++;
+    return true;
+}
+bool removeItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, char itemSymbol)
+{   
+    bool f=false;
+    int findex;
+    for (int i = 0;i<inventoryCount;i++)
+    {
+        if (inventory[i]==itemSymbol) {f=true;findex=i;}
+    }
+    if (f)
+    {
+        for (int i = findex;i<inventoryCount-1;i++) 
+        inventory[i]=inventory[i+1];
+        inventoryCount--;
+        return true;
+    }
+    else
+        return false;
+}
