@@ -66,19 +66,20 @@ bool addItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, char i
     inventoryCount++;
     return true;
 }
-bool removeItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, char itemSymbol)
+bool removeItem(char inventory[], int& inventoryCount, char itemSymbol)
 {   
     bool f=false;
-    int findex;
+    int findex=-1;
     for (int i = 0;i<inventoryCount;i++)
     {
-        if (inventory[i]==itemSymbol) {f=true;findex=i;}
+        if (inventory[i]==itemSymbol) {f=true;findex=i;break;}
     }
     if (f)
     {
         for (int i = findex;i<inventoryCount-1;i++) 
         inventory[i]=inventory[i+1];
         inventoryCount--;
+        inventory[inventoryCount] = ENT_NONE;
         return true;
     }
     else

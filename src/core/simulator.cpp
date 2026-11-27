@@ -90,12 +90,86 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,
                           char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                           int& entityCount,
                           char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
-                          bool objectives[NUM_OBJECTIVES]);
+                          bool objectives[NUM_OBJECTIVES])
+                          {
+                            bool rs=false,bs = !(itemSymbol == ENT_EMERGENCY_TOOLKIT || itemSymbol == ENT_ENERGY_PACK || itemSymbol == ENT_OBSERVATION_TOKEN);
+                            for (int i =0;i<entityCount;i++)
+                            {
+                                char sym = roomEntities[currentFloor-1][currentRoom-1][i];
+                                if (sym==itemSymbol)
+                                {
+                                    rs = true;             
+                                    break;
+                                }
+                            }                   
+                            if (!rs) return false;
+                            switch (itemSymbol)
+                            {
+                                case ENT_NONE:
+                                case ENT_CAT:
+                                case ENT_PASSENGER:
+                                case ENT_CLUE_4:
+                                case ENT_CLUE_2:
+                                case ENT_CLUE_7:
+                                case  ENT_CONTROL_PANEL:
+                                    return false;
+                            }
+                            if (itemSymbol==ENT_CABINET_TRAIN_KEY&&(!objectives[OBJ_CABINET_UNLOCKED])) return false;                           
+                            if (bs) if(!addItem(inventory, inventoryCount, itemSymbol)) return false;
+                            applyResourceDelta(energy,time,COST_ITEM_PICKUP_ENERGY,COST_ITEM_PICKUP_TIME); 
+                            switch (itemSymbol)
+                            {
+                                case ENT_EMERGENCY_TOOLKIT:
+                                    applyResourceDelta(energy,time,BONUS_EMERGENCY_TOOLKIT,0);
+                                    break;
+                                case ENT_ENERGY_PACK:
+                                    applyResourceDelta(energy,time,BONUS_ENERGY_PACK,0);
+                                    break;
+                                case ENT_OBSERVATION_TOKEN:
+                                    applyResourceDelta(energy,time,0,BONUS_OBSERVATION_TOKEN);
+                                    break;
+                                case ENT_MASTER_KEY:
+                                    objectives[OBJ_MASTER_KEY]=true;
+                                    applyScoreDelta(score,SCORE_KEY_COLLECT);
+                                    break;
+                                case ENT_CABINET_TRAIN_KEY:
+                                    applyScoreDelta(score,SCORE_TRAIN_KEY);
+                                    objectives[OBJ_TRAIN_KEY]=true;
+                                    break;
+                                case ENT_FUSE:
+                                    objectives[OBJ_FUSE_COLLECTED]=true;
+                                    break;
+                                case ENT_CAT_CARRIER:
+                                    objectives[OBJ_CAT_CARRIER]=true;
+                                    break;
+                                case ENT_LIFT_PASS:
+                                    if ((objectives[OBJ_FUSE_INSTALLED])) {objectives[OBJ_LIFT2_ACTIVE]=true;}
+                                    applyScoreDelta(score,SCORE_LIFT_PASS);
+                                    objectives[OBJ_LIFT_PASS]=true;
+                                    break;
+                                default:
+                                    break;
+                                case ENT_NONE:
+                                case ENT_CAT:
+                                case ENT_PASSENGER:
+                                case ENT_CLUE_4:
+                                case ENT_CLUE_2:
+                                case ENT_CLUE_7:
+                                case  ENT_CONTROL_PANEL:
+                                    return false;
+                            }
+                            return removeItem(roomEntities[currentFloor-1][currentRoom-1],entityCount,itemSymbol);   
+                          }
 
 bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
                       int& energy, int& time, int& score,
                       char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
-                      bool objectives[NUM_OBJECTIVES]);
+                      bool objectives[NUM_OBJECTIVES])
+
+                      {
+                        if (!hasItem(inventory, inventoryCount, itemSymbol)) return false;
+                        removeItem(inventory,inventoryCount,itemSymbol);
+                      }
 
 bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentRoom,
                                 bool objectives[NUM_OBJECTIVES], int& score,
