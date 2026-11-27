@@ -3,7 +3,6 @@
 #include <cctype>
 #include <iostream>
 #include <iomanip>
-#include <cstdlib>
 using namespace std;
 
 // Primitive helper utilities, clamping, and screen control
@@ -36,7 +35,6 @@ bool stringEquals(const char* a, const char* b)
     else rs=false;
     return rs;
 }
-
 void printHeader(const char* title)
 {
     cout << endl;

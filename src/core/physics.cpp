@@ -1,4 +1,5 @@
 #include "physics.h"
+#include "switches.h"
 #include "util.h"
 
 // Movement validation and resource adjustments without structures
@@ -13,7 +14,7 @@ bool isDirectlyConnected(int fromF, int fromR, int toF, int toR,const char horiz
         if (fromR==toR||toR-fromR!=1&&toR-fromR!=-1) return false;
         int gap = (fromR < toR ? fromR : toR) - 1;
         char h = horizontalConn[toF - 1][gap];
-        if (h==' '||h=='#') return false;
+        if (h==CONN_NONE||h==CONN_SOLID_WALL) return false;
         outConnType=h;
         return true;
     }
@@ -24,10 +25,10 @@ bool isDirectlyConnected(int fromF, int fromR, int toF, int toR,const char horiz
                 return false;
             }
         else
-            {outConnType='S';return true;}
+            {outConnType=CONN_STAIR;return true;}
     }
-    if (((fromF==1&&toF==2)||(fromF==2&&toF==1))&&(fromR==2||fromR==3)&&(toR==2||toR==3)) {outConnType='1';return true;}
-    if ((fromF==2||fromF==4||fromF==5)&&(toF==2||toF==4||toF==5)&&(fromR==4&&fromR==toR)) {outConnType='2';return true;}
+    if (((fromF==1&&toF==2)||(fromF==2&&toF==1))&&(fromR==2||fromR==3)&&(toR==2||toR==3)) {outConnType=CONN_LIFT_1;return true;}
+    if ((fromF==2||fromF==4||fromF==5)&&(toF==2||toF==4||toF==5)&&(fromR==4&&fromR==toR)) {outConnType=CONN_LIFT_2;return true;}
     return false;
 }
 bool canTraverse(int targetFloor, int targetRoom, char connType,const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,int emergencyTripsLeft, bool lift2Operational)
@@ -35,13 +36,9 @@ bool canTraverse(int targetFloor, int targetRoom, char connType,const char inven
     if (targetFloor < 0 || targetFloor >= NUM_FLOORS || targetRoom < 0 || targetRoom >= ROOMS_PER_FLOOR)
     return false;
     targetFloor++;targetRoom++;
-    if ((connType=='2')&&((emergencyTripsLeft)||(lift2Operational))) return true;
-    if (connType=='L')
-    {
-        for (int i =0;i<inventoryCount;i++)
-            if (inventory[i]==ENT_MASTER_KEY) return true;
-    }
-    if (connType=='S'||connType=='1'||connType=='D'||connType=='W') return true;
+    if ((connType==CONN_LIFT_2)&&((emergencyTripsLeft)||(lift2Operational))) return true;
+    if (connType==CONN_LOCKED_DOOR) if(unlockFloor3Door(inventory, inventoryCount)) return true;
+    if (connType==CONN_STAIR||connType==CONN_LIFT_1||connType==CONN_DOOR||connType==CONN_WINDOW ) return true;
     return false;
 }
 void applyResourceDelta(int& energy, int& time, int deltaEnergy, int deltaTime)

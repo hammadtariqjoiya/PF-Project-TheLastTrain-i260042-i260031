@@ -15,7 +15,6 @@ bool canUseLift2(int fromFloor, int toFloor, bool lift2Operational, int emergenc
         return true;
     return false;
 }
-
 bool unlockFloor3Door(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount)
 {
     for (int i = 0;i<inventoryCount;i++)
@@ -43,7 +42,6 @@ bool installFuseControlPanel(char inventory[MAX_INVENTORY_CAPACITY], int& invent
     else
         return false;
 }
-
 bool verifyCabinetCode(const char* enteredCode, const bool objectives[NUM_OBJECTIVES])
 {
     if (strlen(enteredCode)!=3) return false;
