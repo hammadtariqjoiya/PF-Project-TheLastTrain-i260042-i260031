@@ -167,13 +167,64 @@ bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,
                       bool objectives[NUM_OBJECTIVES])
 
                       {
-                        if (!hasItem(inventory, inventoryCount, itemSymbol)) return false;
-                        removeItem(inventory,inventoryCount,itemSymbol);
+                        if (!hasItem(inventory,inventoryCount,itemSymbol)) return false;
+                        switch(itemSymbol)
+                        {
+                            case ENT_FUSE:
+                                if (currentFloor!=3||currentRoom!=4) return false;
+                                if (!objectives[OBJ_FUSE_COLLECTED]) return false;
+                                if (objectives[OBJ_FUSE_INSTALLED]) return false;
+                                objectives[OBJ_FUSE_INSTALLED]=true;
+                                if (objectives[OBJ_LIFT_PASS]) objectives[OBJ_LIFT2_ACTIVE]  = true;
+                                applyScoreDelta(score,SCORE_INSTALL_FUSE);
+                                break;
+                            case ENT_MEDICAL_KIT:
+                                if (currentFloor!=4||currentRoom!=1) return false;
+                                if (objectives[OBJ_PASSENGER_RESCUED]) return false;
+                                objectives[OBJ_PASSENGER_RESCUED]=true;
+                                applyScoreDelta(score,SCORE_RESCUE_PASSENGER);
+                                break;
+                            case ENT_CAT_CARRIER:
+                                if (currentFloor!=3||currentRoom!=3) return false;
+                                if (!objectives[OBJ_CAT_CARRIER]) return false;
+                                if (objectives[OBJ_CAT_SECURED]) return false;
+                                objectives[OBJ_CAT_SECURED]=true;
+                                applyScoreDelta(score,SCORE_SECURE_CAT);
+                                break;
+                            case ENT_CABINET_TRAIN_KEY:
+                                if (currentFloor!=5||currentRoom!=2) return false;
+                                if (!objectives[OBJ_CABINET_UNLOCKED]) return false;
+                                if (objectives[OBJ_TRAIN_PREPARED]) return false;
+                                objectives[OBJ_TRAIN_PREPARED]=true;
+                                applyScoreDelta(score,SCORE_PREPARE_TRAIN);
+                                break;
+                            default:
+                                return false;
+                        }
+                        if (!removeItem(inventory,inventoryCount,itemSymbol)) return false;
+                        applyResourceDelta(energy,time,COST_ITEM_USE_ENERGY,COST_ITEM_USE_TIME);
+                        return true;
                       }
 
 bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentRoom,
                                 bool objectives[NUM_OBJECTIVES], int& score,
                                 char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
-                                int& entityCount);
+                                int& entityCount)
+                                {
+                                    if (currentFloor!=5||currentRoom!=1) return false;
+                                    if (objectives[OBJ_CABINET_UNLOCKED]) return false;
+                                    if (!hasItem(roomEntities[currentFloor-1][currentRoom-1],entityCount,ENT_CABINET_TRAIN_KEY)) return false;
+                                    if (!(objectives[OBJ_CLUE_4]&&objectives[OBJ_CLUE_2]&&objectives[OBJ_CLUE_7])) return false;
+                                    if (!stringEquals(code,"427")) return false;
+                                    objectives[OBJ_CABINET_UNLOCKED]=true;
+                                    applyScoreDelta(score,SCORE_CABINET_UNLOCK); 
+                                    return true;
+                                }
 
-bool checkEndConditions(int energy, int time, const bool objectives[NUM_OBJECTIVES]);
+bool checkEndConditions(int energy, int time, const bool objectives[NUM_OBJECTIVES])
+{
+    if ((energy<=0) || (time<=0)) return true;
+    if (objectives[OBJ_MISSION_WON]) return true;
+    if (objectives[OBJ_MISSION_FAILED]) return true;
+    return false;
+}
