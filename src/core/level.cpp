@@ -29,6 +29,7 @@ ifstream read(filename);
 	}
    }
    char line[MAX_LINE_LEN];
+   bool floorPass[NUM_FLOORS]={false};
    while(read.getline(line,MAX_LINE_LEN))
    { 
    	 int floor=-2;
@@ -42,6 +43,7 @@ ifstream read(filename);
 	}
 	if(floor==-2)
 	 continue;
+	 floorPass[floor]=true;
 	 for(int i=0;line[i]!='\0'&&(conn<ROOMS_PER_FLOOR-1);i++)
 	 {  
 	    if(line[i]=='D'||line[i]=='W'||line[i]=='#')
@@ -88,6 +90,12 @@ ifstream read(filename);
 		}
 	  }
    } 
+   for(int i=0;i<NUM_FLOORS;i++)
+   {
+	if(floorPass[i]==0)
+	{  read.close()
+	return false;}
+   }
    if(entityCounts[0][3]<MAX_ENTITIES_PER_ROOM)
    {
 	 roomEntities[0][3][entityCounts[0][3]]=ENT_ENERGY_PACK;
@@ -155,23 +163,29 @@ bool loadInitialState(const char* filename,int& playerFloor,int& playerRoom,int&
 	}
 	}val[v]='\0';
 	  if(strcmp(key,"INITIAL_ENERGY")==0)
-	  { energy=0;
-	      for(int i=0;val[i]>='0'&&val[i]<='9';i++)
-	      {
+	  {    if(value[0]='\0')
+			return false;
+			energy=0;
+			
+	      for(int i=0;val[i]!='\0';i++)
+	      { if(val[i]<'0'||val[i]>'9')
+			return false;
 	      	energy=10*energy+(val[i]-'0');
 		  }
 	  }
 	  else if(strcmp(key,"INITIAL_TIME")==0)
 	  { time=0;
-	      for(int i=0;val[i]>='0'&&val[i]<='9';i++)
-	      {
+	      for(int i=0;val[i]!='\0';i++)
+	      { if(val[i]>='0'&&val[i]<='9')
+			return false;
 	      	time=10*time+(val[i]-'0');
 		  }
 	  }
 	  else if(strcmp(key,"INITIAL_SCORE")==0)
 	  { score=0;
-	      for(int i=0;val[i]>='0'&&val[i]<='9';i++)
-	      {
+	      for(int i=0;val[i]!='\0';i++)
+	      {if(val[i]>='0'&&val[i]<='9')
+			return false;
 	      	score=10*score+(val[i]-'0');
 		  }
 	  }
@@ -219,11 +233,13 @@ bool loadInitialState(const char* filename,int& playerFloor,int& playerRoom,int&
 		  }
 		  
 	  }
+	  if(energy<0||energy>MAX_ENERGY ||time<0||time>MAX_TIME||score<0)
+	  return false;
 	  read.close();
 	  return true;
 		}
 bool validateStartingRoom(int startFloor,int startRoom,const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR-1])
-{
+{ horizontalConn[startFloor][startRoom];
 	if(startFloor<1||startFloor>NUM_FLOORS)
 	{return false;
 	}
@@ -254,7 +270,7 @@ const char* getEntityName(char entitySymbol)
 	 else if(entitySymbol==ENT_PASSENGER)
 	 return "Passenger";
 	 else if(entitySymbol==ENT_MEDICAL_KIT)
-	 return "Medical kit";
+	 return "Medical Kit";
 	 else if(entitySymbol==ENT_EMERGENCY_CARD)
 	 return "Emergency Card";
 	 else if(entitySymbol==ENT_CLUE_2)
