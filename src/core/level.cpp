@@ -49,7 +49,7 @@ ifstream read(filename);
 		   horizontalConn[floor][conn]=line[i];
 		   conn++;}
 	    else if(line[i]=='L')
-	    {  if(line[i+1]=='1')
+	    {  if(line[i+1]>='0'&&line[i+1]<='9')
 		    {
 			  conn++;
 			  i++;} 
@@ -87,7 +87,13 @@ ifstream read(filename);
 			}
 		}
 	  }
+   } 
+   if(entityCounts[0][3]<MAX_ENTITIES_PER_ROOM)
+   {
+	 roomEntities[0][3][entityCounts[0][3]]=ENT_ENERGY_PACK;
+	 entityCounts[0][3]++;
    }
+
    read.close();
    return true;
 }
@@ -107,6 +113,8 @@ int& inventoryCount,bool objectives[NUM_OBJECTIVES],int& emergencyTripsLeft)
    score=INITIAL_SCORE;
    inventoryCount=0;
    emergencyTripsLeft=3;
+   playerFloor=1;
+   playerRoom=1;
     for(int i=0;i<NUM_OBJECTIVES;i++)
     {
     	objectives[i]=false;
@@ -127,21 +135,21 @@ int& inventoryCount,bool objectives[NUM_OBJECTIVES],int& emergencyTripsLeft)
 		if(col==-1)
 		{continue;
 		}
-		char key[20];
-		char val[20];
+		char key[MAX_LINE_LEN];
+		char val[MAX_LINE_LEN];
       int k=0;
       int v=0;
-      for(int i=0;i<col;i++)
+      for(int i=0;i<col && k<MAX_LINE_LEN-1;i++)
         {
-          if(line[i]!=' ')
+          if(line[i]!=' '&& line[i]!='\n'&& line[i]!='\t'&&line[i]!='\r')
           {
           	key[k]=line[i];
           	k++;
 		  }
-    }
+    } 
     key[k]='\0';
-    for(int i=col+1;line[i]!='\0';i++)
-	{  if(line[i]!=' ')
+    for(int i=col+1;line[i]!='\0' && v<MAX_LINE_LEN-1;i++)
+	{  if(line[i]!=' '&& line[i]!='\n'&& line[i]!='\t'&&line[i]!='\r')
 	{
 		 val[v]=line[i];
 		 v++;
