@@ -1,4 +1,94 @@
-#include "level.h"
-#include "util.h"
 
 // Modular implementation using primitive arrays for map parsing and verification
+#include<fstream>
+#include<cstring>
+#include"level.h"
+using namespace std;
+bool loadBuildingMap(const char* filename,char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR-1],char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
+int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
+{ if(filename==nullptr)
+return false;
+ifstream read(filename);
+	 if(!read)
+	 { 
+	 return false;
+	 }
+    for(int i=0;i<NUM_FLOORS;i++)
+     {
+	 for(int j=0;j<ROOMS_PER_FLOOR-1;j++)
+       horizontalConn[i][j]=CONN_NONE;
+   }
+   for(int i=0;i<NUM_FLOORS;i++)
+   {for(int j=0;j<ROOMS_PER_FLOOR;j++)
+       {
+		 entityCounts[i][j]=0;
+	for(int k=0;k<MAX_ENTITIES_PER_ROOM;k++)
+	{
+		roomEntities[i][j][k]=ENT_NONE;
+	}
+	}
+   }
+   char line[MAX_LINE_LEN];
+   while(read.getline(line,MAX_LINE_LEN))
+   { 
+   	 int floor=-2;
+   	 int conn=0;
+   	 for(int i=0;line[i]!='\0';i++)
+   	 {
+	 if(line[i]=='F'&&(line[i+1]>='1'&&line[i+1]<='5'))
+   	   {
+	   floor=line[i+1]-'1';
+	break;}
+	}
+	if(floor==-2)
+	 continue;
+	 for(int i=0;line[i]!='\0'&&(conn<ROOMS_PER_FLOOR-1);i++)
+	 {  
+	    if(line[i]=='D'||line[i]=='W'||line[i]=='#')
+	       {
+		   horizontalConn[floor][conn]=line[i];
+		   conn++;}
+	    else if(line[i]=='L')
+	    {  if(line[i+1]=='1')
+		    {
+			  conn++;
+			  i++;} 
+		   else
+		   { horizontalConn[floor][conn]=line[i];
+	       conn++;
+		   }
+		}
+	 }
+	 if(!read.getline(line,MAX_LINE_LEN))
+	 {
+	 	return false;
+	 } 
+	  int room=-2;
+	  if(floor==3)
+	  room=-1;
+	  for(int i=0;line[i]!='\0';i++)
+	  {
+	  	if(line[i]=='|')
+	  	{
+	  	 room++;
+		  }
+		else if(room>=0&&room<ROOMS_PER_FLOOR)
+		{
+			if(line[i]==ENT_MASTER_KEY||line[i]==ENT_ENERGY_PACK||line[i]==ENT_EMERGENCY_TOOLKIT||line[i]==ENT_CONTROL_PANEL||line[i]==ENT_CLUE_4
+			||line[i]==ENT_FUSE||line[i]==ENT_CAT||line[i]==ENT_LIFT_PASS||line[i]==ENT_PASSENGER||line[i]==ENT_MEDICAL_KIT||line[i]==ENT_EMERGENCY_CARD
+			||line[i]==ENT_CLUE_2||line[i]==ENT_CLUE_7||line[i]==ENT_CABINET_TRAIN_KEY||line[i]==ENT_CAT_CARRIER||line[i]==ENT_OBSERVATION_TOKEN)
+			{ int count=entityCounts[floor][room];
+			if(count<MAX_ENTITIES_PER_ROOM)
+			   { 
+			    roomEntities[floor][room][count]=line[i];
+			    entityCounts[floor][room]++;
+			   }
+			   
+			}
+		}
+	  }
+   }
+   read.close();
+   return true;
+}
+

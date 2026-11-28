@@ -1,5 +1,4 @@
 
-
 // Terminal UI and dashboard rendering using primitive parameters
 //on using primitive arrays for map parsing and verification
 #include<iostream>
