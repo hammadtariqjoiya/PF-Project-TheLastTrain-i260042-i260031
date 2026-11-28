@@ -91,4 +91,127 @@ ifstream read(filename);
    read.close();
    return true;
 }
-
+bool loadInitialState(const char* filename,int& playerFloor,int& playerRoom,int& energy,int& time,int& score,char inventory[MAX_INVENTORY_CAPACITY],
+int& inventoryCount,bool objectives[NUM_OBJECTIVES],int& emergencyTripsLeft)
+{
+	if(filename==nullptr)
+       return false;
+	 ifstream read(filename);
+	 if(!read)
+	 {
+	return false;
+}
+   char line[MAX_LINE_LEN];
+   energy=INITIAL_ENERGY;
+   time=INITIAL_TIME;
+   score=INITIAL_SCORE;
+   inventoryCount=0;
+   emergencyTripsLeft=3;
+    for(int i=0;i<NUM_OBJECTIVES;i++)
+    {
+    	objectives[i]=false;
+	}
+	for(int i=0;i<MAX_INVENTORY_CAPACITY;i++)
+	{ inventory[i]=ENT_NONE;
+	}
+	while(read.getline(line,MAX_LINE_LEN))
+	{
+		int col=-1;
+		for(int i=0; line[i]!='\0';i++)
+		{
+		   	 if(line[i]==':')
+		   	 {col=i;
+		   	 break;
+			}
+		}
+		if(col==-1)
+		{continue;
+		}
+		char key[20];
+		char val[20];
+      int k=0;
+      int v=0;
+      for(int i=0;i<col;i++)
+        {
+          if(line[i]!=' ')
+          {
+          	key[k]=line[i];
+          	k++;
+		  }
+    }
+    key[k]='\0';
+    for(int i=col+1;line[i]!='\0';i++)
+	{  if(line[i]!=' ')
+	{
+		 val[v]=line[i];
+		 v++;
+	}
+	}val[v]='\0';
+	  if(strcmp(key,"INITIAL_ENERGY")==0)
+	  { energy=0;
+	      for(int i=0;val[i]>='0'&&val[i]<='9';i++)
+	      {
+	      	energy=10*energy+(val[i]-'0');
+		  }
+	  }
+	  else if(strcmp(key,"INITIAL_TIME")==0)
+	  { time=0;
+	      for(int i=0;val[i]>='0'&&val[i]<='9';i++)
+	      {
+	      	time=10*time+(val[i]-'0');
+		  }
+	  }
+	  else if(strcmp(key,"INITIAL_SCORE")==0)
+	  { score=0;
+	      for(int i=0;val[i]>='0'&&val[i]<='9';i++)
+	      {
+	      	score=10*score+(val[i]-'0');
+		  }
+	  }
+	  if(strcmp(key,"PASSENGER_RESCUED")==0)
+	  { if(val[0]=='Y')
+	      	objectives[OBJ_PASSENGER_RESCUED]=true;
+	      	else
+	      	objectives[OBJ_PASSENGER_RESCUED]=false;
+		  }
+	  if(strcmp(key,"CAT_RESCUED")==0)
+	  { if(val[0]=='Y')
+	      	objectives[OBJ_CAT_SECURED]=true;
+	      	else
+	      	objectives[OBJ_CAT_SECURED]=false;
+		  }
+	  if(strcmp(key,"CABINET_UNLOCKED")==0)
+	  { if(val[0]=='Y')
+	      	objectives[OBJ_CABINET_UNLOCKED]=true;
+	      	else
+	      	objectives[OBJ_CABINET_UNLOCKED]=false;
+		  }
+	   if(strcmp(key,"TRAIN_KEY_COLLECTED")==0)
+	  { if(val[0]=='Y')
+	      	objectives[OBJ_TRAIN_KEY]=true;
+	      	else
+	      	objectives[OBJ_TRAIN_KEY]=false;
+		  }
+	 if(strcmp(key,"FUSE_INSTALLED")==0)
+	  { if(val[0]=='Y')
+	      	objectives[OBJ_FUSE_INSTALLED]=true;
+	      	else
+	      	objectives[OBJ_FUSE_INSTALLED]=false;
+		  }
+ if(strcmp(key,"LIFT_PASS_COLLECTED")==0)
+	  { if(val[0]=='Y')
+	      	objectives[OBJ_LIFT_PASS]=true;
+	      	else
+	      	objectives[OBJ_LIFT_PASS]=false;
+		  }
+		  if(strcmp(key,"TRAIN_PREPARED")==0)
+	  { if(val[0]=='Y')
+	      	objectives[OBJ_TRAIN_PREPARED]=true;
+	      	else
+	      	objectives[OBJ_TRAIN_PREPARED]=false;
+		  }
+		  
+	  }
+	  read.close();
+	  return true;
+		}
