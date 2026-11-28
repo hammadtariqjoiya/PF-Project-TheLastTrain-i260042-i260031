@@ -53,7 +53,7 @@ for(int i=0; i<entityCount;i++)
  char sign=roomEntities[floor-1][room-1][i];
  if(sign!=ENT_NONE)
   { 
-    cout<<"["<<pos<<"] "<<sign<<" -"<<getEntityName(sign)<<endl;
+    cout<<"["<<pos<<"] "<<sign<<" - "<<getEntityName(sign)<<endl;
     pos++;
   }
 }
@@ -80,7 +80,8 @@ void renderAsciiBuilding(int playerFloor, int playerRoom )
 	  { 
 	  cout<<"  "<<horizontalCon[i-1][j-1]<<"  ";
 	  }
-	  }
+	  }if(i==1 || i==3 || i==4)
+	    cout<<"  L2";
 	  cout<<endl;
 	}
 	cout<<"Vertical connection"<<endl;
