@@ -16,8 +16,8 @@ void trimWhitespace(char* str)
 {
     if (str==nullptr) return;
     int start=0,end=strlen(str)-1;
-    while (start<=end&&(str[start]==' '||str[start]=='\n'||str[start]=='\t')) start++;
-    while (end>=start&&(str[end]==' '||str[end]=='\n'||str[end]=='\t')) end--;
+    while (start<=end&&(str[start]==' '||str[start]=='\n'||str[start]=='\t'||str[start]=='\r')) start++;
+    while (end>=start&&(str[end]==' '||str[end]=='\n'||str[end]=='\t'||str[end]=='\r')) end--;
     int j=0;
     for (int i = start;i<=end;i++)  {str[j]=str[i];j++;}
     str[j]='\0';

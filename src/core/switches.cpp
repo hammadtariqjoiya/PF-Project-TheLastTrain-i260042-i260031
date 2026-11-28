@@ -1,6 +1,6 @@
 #include "switches.h"
+#include "physics.h"
 #include <cstring>
-#include "util.h"
 
 // Door lock mechanics, lifts, and cabinet verification without structures
 bool canUseLift1(int fromFloor, int toFloor)
@@ -26,7 +26,7 @@ bool unlockFloor3Door(const char inventory[MAX_INVENTORY_CAPACITY], int inventor
 bool installFuseControlPanel(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,bool objectives[NUM_OBJECTIVES], int& score)
 {
     bool f=false;
-    int findex;
+    int findex=-1;
     for (int i = 0;i<inventoryCount;i++)
     {
         if (inventory[i]==ENT_FUSE) {f=true;findex=i;}
@@ -36,7 +36,7 @@ bool installFuseControlPanel(char inventory[MAX_INVENTORY_CAPACITY], int& invent
         objectives[OBJ_FUSE_INSTALLED]=true;
         for (int i = findex;i<inventoryCount-1;i++) inventory[i]=inventory[i+1];
         inventoryCount--;
-        score+=20;
+        applyScoreDelta(score,SCORE_INSTALL_FUSE);
         return true;
     }
     else

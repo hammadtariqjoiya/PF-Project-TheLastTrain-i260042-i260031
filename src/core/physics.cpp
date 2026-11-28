@@ -5,10 +5,9 @@
 // Movement validation and resource adjustments without structures
 bool isDirectlyConnected(int fromF, int fromR, int toF, int toR,const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],char& outConnType)
 {
-    if (fromF < 0 || fromF >= NUM_FLOORS || toF < 0 || toF >= NUM_FLOORS || fromR < 0 || fromR >= ROOMS_PER_FLOOR || toR < 0 || toR >= ROOMS_PER_FLOOR)
+    if (fromF < 1 || fromF > NUM_FLOORS || toF < 1 || toF > NUM_FLOORS || fromR < 1 || fromR > ROOMS_PER_FLOOR || toR < 1 || toR > ROOMS_PER_FLOOR)
     return false;
 
-    fromF++;fromR++;toF++;toR++;
     if (fromF==toF)
     {
         if (fromR==toR||toR-fromR!=1&&toR-fromR!=-1) return false;
@@ -33,9 +32,8 @@ bool isDirectlyConnected(int fromF, int fromR, int toF, int toR,const char horiz
 }
 bool canTraverse(int targetFloor, int targetRoom, char connType,const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,int emergencyTripsLeft, bool lift2Operational)
 {
-    if (targetFloor < 0 || targetFloor >= NUM_FLOORS || targetRoom < 0 || targetRoom >= ROOMS_PER_FLOOR)
+    if (targetFloor < 1 || targetFloor > NUM_FLOORS || targetRoom < 1 || targetRoom > ROOMS_PER_FLOOR)
     return false;
-    targetFloor++;targetRoom++;
     if ((connType==CONN_LIFT_2)&&((emergencyTripsLeft)||(lift2Operational))) return true;
     if (connType==CONN_LOCKED_DOOR) if(unlockFloor3Door(inventory, inventoryCount)) return true;
     if (connType==CONN_STAIR||connType==CONN_LIFT_1||connType==CONN_DOOR||connType==CONN_WINDOW ) return true;
