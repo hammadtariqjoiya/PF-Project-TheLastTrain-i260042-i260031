@@ -4,8 +4,7 @@
 #include<cstring>
 #include"level.h"
 using namespace std;
-bool loadBuildingMap(const char* filename,char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR-1],char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
-int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
+bool loadBuildingMap(const char* filename,char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR-1],char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 { if(filename==nullptr)
 return false;
 ifstream read(filename);
@@ -63,6 +62,7 @@ ifstream read(filename);
 	 }
 	 if(!read.getline(line,MAX_LINE_LEN))
 	 {
+		read.close();
 	 	return false;
 	 } 
 	  int room=-2;
@@ -93,7 +93,7 @@ ifstream read(filename);
    for(int i=0;i<NUM_FLOORS;i++)
    {
 	if(floorPass[i]==0)
-	{  read.close()
+	{  read.close();
 	return false;}
    }
    if(entityCounts[0][3]<MAX_ENTITIES_PER_ROOM)
@@ -163,29 +163,34 @@ bool loadInitialState(const char* filename,int& playerFloor,int& playerRoom,int&
 	}
 	}val[v]='\0';
 	  if(strcmp(key,"INITIAL_ENERGY")==0)
-	  {    if(value[0]='\0')
-			return false;
+	  {    if(val[0]=='\0')
+		{	read.close();
+			return false;}
 			energy=0;
 			
 	      for(int i=0;val[i]!='\0';i++)
 	      { if(val[i]<'0'||val[i]>'9')
-			return false;
+			{read.close();
+			return false;}
 	      	energy=10*energy+(val[i]-'0');
 		  }
 	  }
 	  else if(strcmp(key,"INITIAL_TIME")==0)
 	  { time=0;
+		if (val[0] == '\0') { read.close(); return false; }
 	      for(int i=0;val[i]!='\0';i++)
-	      { if(val[i]>='0'&&val[i]<='9')
-			return false;
+	      { if(!(val[i]>='0'&&val[i]<='9'))
+			{read.close();return false;}
 	      	time=10*time+(val[i]-'0');
 		  }
 	  }
 	  else if(strcmp(key,"INITIAL_SCORE")==0)
 	  { score=0;
+		if (val[0] == '\0') { read.close(); return false; }
 	      for(int i=0;val[i]!='\0';i++)
-	      {if(val[i]>='0'&&val[i]<='9')
-			return false;
+	      {if(!(val[i]>='0'&&val[i]<='9'))
+			{read.close();
+			return false;}
 	      	score=10*score+(val[i]-'0');
 		  }
 	  }
@@ -234,20 +239,22 @@ bool loadInitialState(const char* filename,int& playerFloor,int& playerRoom,int&
 		  
 	  }
 	  if(energy<0||energy>MAX_ENERGY ||time<0||time>MAX_TIME||score<0)
-	  return false;
+	  {read.close();
+	  return false;}
 	  read.close();
 	  return true;
 		}
 bool validateStartingRoom(int startFloor,int startRoom,const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR-1])
-{ horizontalConn[startFloor][startRoom];
+{ 
 	if(startFloor<1||startFloor>NUM_FLOORS)
 	{return false;
 	}
 	if(startRoom<1||startRoom>ROOMS_PER_FLOOR)
     	{return false;
       	}
+		(void)horizontalConn;
 	return true;
-
+	
 }
 const char* getEntityName(char entitySymbol)
 {
