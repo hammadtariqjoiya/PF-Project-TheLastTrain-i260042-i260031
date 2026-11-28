@@ -17,7 +17,7 @@ bool saveGameStateToFile(const char* filename, int playerFloor,int playerRoom,in
 		}
 		if(playerFloor<1||playerFloor>NUM_FLOORS||playerRoom<1||playerRoom>ROOMS_PER_FLOOR
 		||energy<0||energy>MAX_ENERGY||time<0||time>MAX_TIME||inventoryCount<0||inventoryCount>MAX_INVENTORY_CAPACITY
-		||emergencyTripsLeft<0)
+		||emergencyTripsLeft<0||emergencyTripsLeft>3)
 		return false;
 		for(int i=0;i<NUM_FLOORS;i++)
 		{for(int j=0;j<ROOMS_PER_FLOOR;j++)
@@ -73,8 +73,10 @@ bool loadGameStateFromFile(const char* filename, int& playerFloor,int& playerRoo
 	if(!load)
 	{ return false;
 	}
-	char line[20];
-	load.getline(line,20);
+	char line[MAX_LINE_LEN];
+	if(!load.getline(line,MAX_LINE_LEN))
+	return false;
+	trimWhitespace(line);
 	if(strcmp(line,"LAST_TRAIN_SAVED")!=0)
 	return false;
 	int t_playerFloor ,t_playerRoom,t_energy,t_time,t_score;
@@ -106,13 +108,17 @@ bool loadGameStateFromFile(const char* filename, int& playerFloor,int& playerRoo
 	if(!load)
 	{ return false;
 	}
+	int extra;
+	if(load>>extra)
+	return false;
 	if(t_playerFloor<1||t_playerFloor>NUM_FLOORS||t_playerRoom<1||t_playerRoom>ROOMS_PER_FLOOR
 		||t_energy<0||t_energy>MAX_ENERGY||t_time<0||t_time>MAX_TIME||t_inventoryCount<0||t_inventoryCount>MAX_INVENTORY_CAPACITY
-		||t_emergencyTripsLeft<0)
+		||t_emergencyTripsLeft<0||t_emergencyTripsLeft>3)
 		return false;
 	
 	for(int i=0;i<MAX_INVENTORY_CAPACITY;i++)
-	{ if(t_inventory[i]<0||t_inventory[i]>127)
+	{ char c=(char)t_inventory[i];
+		if(c!=ENT_NONE && c!=ENT_MASTER_KEY  && c!=ENT_ENERGY_PACK && c!=ENT_EMERGENCY_TOOLKIT && c!=ENT_CLUE_4  && c!=ENT_FUSE && c!=ENT_CAT && c!=ENT_CONTROL_PANEL && c!=ENT_LIFT_PASS  && c!=ENT_PASSENGER && c!= ENT_MEDICAL_KIT && c!=ENT_EMERGENCY_CARD && c!= ENT_CLUE_2 && c!= ENT_CLUE_7 && c!= ENT_CABINET_TRAIN_KEY && c!= ENT_CAT_CARRIER && c!=ENT_OBSERVATION_TOKEN)
 	     return false;
 	}
 	for(int i=0;i<NUM_OBJECTIVES;i++)
@@ -124,8 +130,8 @@ bool loadGameStateFromFile(const char* filename, int& playerFloor,int& playerRoo
 	{  if(t_entityCounts[i][j]<0||t_entityCounts[i][j]>MAX_ENTITIES_PER_ROOM)
 	    return false;
 	    for(int k=0;k<MAX_ENTITIES_PER_ROOM;k++)
-	    { 
-	     if(t_roomEntities[i][j][k]<0||t_roomEntities[i][j][k]>127)
+	    { 	char c=(char)t_roomEntities[i][j][k];
+		if(c!=ENT_NONE && c!= ENT_MASTER_KEY  && c!=ENT_ENERGY_PACK && c!=ENT_EMERGENCY_TOOLKIT && c!=ENT_CLUE_4  && c!=ENT_FUSE && c!=ENT_CAT && c!=ENT_CONTROL_PANEL && c!=ENT_LIFT_PASS  && c!=ENT_PASSENGER && c!= ENT_MEDICAL_KIT && c!=ENT_EMERGENCY_CARD && c!= ENT_CLUE_2 && c!= ENT_CLUE_7 && c!= ENT_CABINET_TRAIN_KEY && c!= ENT_CAT_CARRIER && c!=ENT_OBSERVATION_TOKEN)
 	     return false;
 		}
 	}
@@ -156,7 +162,7 @@ bool loadGameStateFromFile(const char* filename, int& playerFloor,int& playerRoo
 	return true;
 }
 void writeGameSummaryReport(const char*filename,int score,int remainingEnergy,int
-remainingTime,const bool objectives[NUM_OBJECTIVES],bool victory)
+remainingTime,const bool objectives[NUM_OBJECTIVES],bool victory,const char* const* auditLog,int auditCount)
 {
 	if(filename==nullptr)
 	{ return;
@@ -174,9 +180,12 @@ remainingTime,const bool objectives[NUM_OBJECTIVES],bool victory)
 	if(victory)
 	 {
 	 write<<"RESULT : VICTORY\n";}
-	 else
+	 else if(remainingEnergy<=0 ||remainingTime<=0||objectives[OBJ_MISSION_FAILED])
 	{
 	  write<<"RESULT : DEFEAT\n";}
+	  else{
+		write<<"RESULT : QUIT\n";
+	  }
 	 write<<"FINAL SCORE : "<<score<<endl;
 	 write<<"REMAINING ENERGY : "<<remainingEnergy<<endl;
 	 write<<"REMAINING TIME : "<<remainingTime<<endl;
@@ -193,6 +202,13 @@ remainingTime,const bool objectives[NUM_OBJECTIVES],bool victory)
  } 	  
    write<<"]"<<objNames[i]<<endl;  
 	 }
- 
+ write<<"\nSESSION AUDIT\n";
+ write<<"========================================"<<endl;
+ if(auditLog !=nullptr)
+ {
+	for(int i=0;i<auditCount;i++)
+	{if(auditLog[i]!=nullptr)
+	   write<<auditLog[i]<<endl;}
+ }
 	 write.close(); 
 }
