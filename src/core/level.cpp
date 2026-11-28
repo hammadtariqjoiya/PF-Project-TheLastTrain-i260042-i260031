@@ -111,13 +111,9 @@ bool loadInitialState(const char* filename,int& playerFloor,int& playerRoom,int&
    time=INITIAL_TIME;
    score=INITIAL_SCORE;
    inventoryCount=0;
-<<<<<<< HEAD
-   emergencyTripsLeft=3;
+   emergencyTripsLeft=0;
    playerFloor=1;
    playerRoom=1;
-=======
-   emergencyTripsLeft=0;
->>>>>>> e16d61220b0a55b38afb60660aaeda587e83ee08
     for(int i=0;i<NUM_OBJECTIVES;i++)
     {
     	objectives[i]=false;
