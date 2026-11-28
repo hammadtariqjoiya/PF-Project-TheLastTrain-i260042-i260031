@@ -10,12 +10,34 @@ using namespace std;
 // Modular simulation loop using primitive variables
 void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int& score,char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft,char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
-    cout << "\nEnter Starting Floor: F";
-    cin >> playerFloor;
-    cout << "\nEnter Starting Room: R";
-    cin >> playerRoom;
-    if (!validateStartingRoom(playerFloor,playerRoom,horizontalConn)) cout << "Wrong Player Room is entered" << endl;
-    else 
+    char startBuf[MAX_LINE_LEN];
+    while (true)
+    {
+        cout << "\nEnter Starting Floor: F";
+        if (!cin.getline(startBuf, MAX_LINE_LEN)) return;
+        trimWhitespace(startBuf);
+        if (startBuf[0] < '0' || startBuf[0] > '9' || startBuf[1] != '\0')
+        {
+            cout << "Wrong Player Room is entered" << endl;
+            continue;
+        }
+        playerFloor = startBuf[0] - '0';
+
+        cout << "\nEnter Starting Room: R";
+        if (!cin.getline(startBuf, MAX_LINE_LEN)) return;
+        trimWhitespace(startBuf);
+        if (startBuf[0] < '0' || startBuf[0] > '9' || startBuf[1] != '\0')
+        {
+            cout << "Wrong Player Room is entered" << endl;
+            continue;
+        }
+        playerRoom = startBuf[0] - '0';
+
+        if (validateStartingRoom(playerFloor, playerRoom, horizontalConn))
+            break;
+
+        cout << "Wrong Player Room is entered" << endl;
+    }
     {
         clearScreen();
         renderDashboard(playerFloor,playerRoom,energy,time,score,inventory,inventoryCount,emergencyTripsLeft);
@@ -34,13 +56,22 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
             }
             command[c]='\0';
             if (inputLine[i]==' ') i++;
-
+            for (int i = 0;i<c;i++)
+            {
+                command[i]=toupper(command[i]);
+            }
             if (stringEquals(command, "MOVE"))
             {
-                if (inputLine[i]=='\0'||inputLine[i+1]!=' '||inputLine[i+2]=='\0') {cout << "Wrong Input" << endl; continue;}
+                while (inputLine[i] == ' ') i++;
+                if (inputLine[i]=='\0'||inputLine[i+2]=='\0') {cout << "Wrong Input" << endl; continue;}
                 int targetFloor = inputLine[i] - '0';
-                int targetRoom  = inputLine[i + 2] - '0';
-                if (targetFloor<1||targetFloor>5||targetRoom>4||targetRoom<1) {cout << "Wrong Input" << endl; continue;}
+                if (targetFloor<0||targetFloor>9){cout << "Wrong Input" << endl; continue;}
+                else i++;
+                if (inputLine[i]!=' ') {cout << "Wrong Input" << endl; continue;}
+                while (inputLine[i] == ' ') i++;
+                int targetRoom  = inputLine[i] - '0';
+                if (targetRoom<0||targetRoom>9|| inputLine[i + 1] != '\0'){cout << "Wrong Input" << endl; continue;}
+                if (targetFloor<1||targetFloor>NUM_FLOORS||targetRoom>ROOMS_PER_FLOOR||targetRoom<1) {cout << "Wrong Input" << endl; continue;}
                 handleMoveCommand(targetFloor, targetRoom, playerFloor, playerRoom,energy, time, horizontalConn, inventory, inventoryCount,emergencyTripsLeft, objectives[OBJ_LIFT2_ACTIVE]);
             }
             else if (stringEquals(command, "INSPECT"))
@@ -49,17 +80,22 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
             }
             else if (stringEquals(command, "COLLECT"))
             {
-                char item = inputLine[i]; 
+                while (inputLine[i] == ' ') i++;
+                if (inputLine[i] == '\0' || inputLine[i + 1] != '\0') { cout << "Wrong Input" << endl; continue; }
+                char item = inputLine[i];
                 if(handleCollectCommand(item, playerFloor, playerRoom, energy, time, score,roomEntities, entityCounts[playerFloor - 1][playerRoom - 1],inventory, inventoryCount, objectives))
                 if (item==ENT_EMERGENCY_CARD) emergencyTripsLeft=3;
             }
             else if (stringEquals(command, "USE"))
             {
-                char item = inputLine[i]; 
+                while (inputLine[i] == ' ') i++;
+                if (inputLine[i] == '\0' || inputLine[i + 1] != '\0') { cout << "Wrong Input" << endl; continue; }
+                char item = inputLine[i];
                 handleUseCommand(item, playerFloor, playerRoom, energy, time, score,inventory, inventoryCount, objectives);
             }
             else if (stringEquals(command, "UNLOCK"))
             {
+                while (inputLine[i]==' ') i++;
                 const char* code = inputLine + i;
                 if (handleUnlockCabinetCommand(code, playerFloor, playerRoom, objectives, score,roomEntities, entityCounts[playerFloor - 1][playerRoom - 1]))
                 {
@@ -113,7 +149,11 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
             else if (stringEquals(command, "LOAD"))
             {
                 loadGameStateFromFile("out/savegame.txt",playerFloor,playerRoom, energy,time,score,inventory, inventoryCount,objectives, emergencyTripsLeft,roomEntities,entityCounts);
-                continue;
+            }
+            else 
+            { 
+                cout << "Unknown command. Type HELP for commands." << endl;
+                continue; 
             }
             if (playerFloor==5&&playerRoom==2&&objectives[OBJ_CAT_SECURED]&&objectives[OBJ_PASSENGER_RESCUED]&&objectives[OBJ_TRAIN_PREPARED])
             {
@@ -132,8 +172,8 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
 bool handleMoveCommand(int targetFloor, int targetRoom,int& currentFloor, int& currentRoom,int& energy, int& time,const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,int& emergencyTripsLeft, bool lift2Operational)
 {
     char ctype;
-    if (!isDirectlyConnected(currentFloor, currentRoom, targetFloor, targetRoom, horizontalConn, ctype)) {return false;}
-    if (!canTraverse(targetFloor, targetRoom, ctype, inventory, inventoryCount, emergencyTripsLeft, lift2Operational)) {return false;}
+    if (!isDirectlyConnected(currentFloor, currentRoom, targetFloor, targetRoom, horizontalConn, ctype)) {cout << "The rooms are not directly connected." << endl;return false;}
+    if (!canTraverse(targetFloor, targetRoom, ctype, inventory, inventoryCount, emergencyTripsLeft, lift2Operational)) {cout << "You are not allowed to traverse these rooms" << endl;return false;}
     switch (ctype)
     { 
         case CONN_LIFT_1:applyResourceDelta(energy, time, COST_MOVE_LIFT_ENERGY, COST_MOVE_LIFT_TIME);break;
@@ -197,7 +237,7 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,int
             break;
         }
     }                   
-    if (!rs) return false;
+    if (!rs){ cout << "item not found" << endl;return false;}
     switch (itemSymbol)
     {
         case ENT_NONE:
@@ -207,10 +247,11 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,int
         case ENT_CLUE_2:
         case ENT_CLUE_7:
         case  ENT_CONTROL_PANEL:
+            cout << "Item can't be collected" << endl;
             return false;
     }
-    if (itemSymbol==ENT_CABINET_TRAIN_KEY&&(!objectives[OBJ_CABINET_UNLOCKED])) return false;                           
-    if (bs) if(!addItem(inventory, inventoryCount, itemSymbol)) return false;
+    if (itemSymbol==ENT_CABINET_TRAIN_KEY&&(!objectives[OBJ_CABINET_UNLOCKED])) {cout << "train key is not yielded yet, unlock cabinet to unlock the key" << endl; return false;}                           
+    if (bs) if(!addItem(inventory, inventoryCount, itemSymbol)) {cout << "the item can't be collected as the bag is full" << endl; return false;}
     applyResourceDelta(energy,time,COST_ITEM_PICKUP_ENERGY,COST_ITEM_PICKUP_TIME); 
     switch (itemSymbol)
     {
@@ -249,51 +290,51 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,int
 }
 bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,int& energy, int& time, int& score,char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,bool objectives[NUM_OBJECTIVES])
 {
-if (!hasItem(inventory,inventoryCount,itemSymbol)) return false;
+if (!hasItem(inventory,inventoryCount,itemSymbol)) {cout << "the item could not be found in the inventory" << endl;return false;}
 switch(itemSymbol)
 {
     case ENT_FUSE:
-        if (currentFloor!=3||currentRoom!=4) return false;
-        if (!objectives[OBJ_FUSE_COLLECTED]) return false;
-        if (objectives[OBJ_FUSE_INSTALLED]) return false;
-        objectives[OBJ_FUSE_INSTALLED]=true;
+        if (currentFloor!=3||currentRoom!=4) {cout << "Incorrect floor or room, the item is not allowed to be used here."<< endl;return false;}
+        if (!objectives[OBJ_FUSE_COLLECTED]) {cout << "since fuse is not collected yet,so it can't be used"  << endl;return false;}
+        if (objectives[OBJ_FUSE_INSTALLED]) {cout << "Fuse was already installed."<< endl;return false;}
+        if(!(installFuseControlPanel(inventory,inventoryCount,objectives,score))) {cout << "fuse could not be used" << endl;return false;}
         if (objectives[OBJ_LIFT_PASS]) objectives[OBJ_LIFT2_ACTIVE]  = true;
-        applyScoreDelta(score,SCORE_INSTALL_FUSE);
-        break;
+        applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
+        return true;
     case ENT_MEDICAL_KIT:
-        if (currentFloor!=4||currentRoom!=1) return false;
-        if (objectives[OBJ_PASSENGER_RESCUED]) return false;
+        if (currentFloor!=4||currentRoom!=1) {cout << "Incorrect floor or room, the item is not allowed to be used here."<< endl;return false;}
+        if (objectives[OBJ_PASSENGER_RESCUED]) {cout << "Passenger was already rescued."<< endl;return false;}
         objectives[OBJ_PASSENGER_RESCUED]=true;
         applyScoreDelta(score,SCORE_RESCUE_PASSENGER);
         break;
     case ENT_CAT_CARRIER:
-        if (currentFloor!=3||currentRoom!=3) return false;
-        if (!objectives[OBJ_CAT_CARRIER]) return false;
-        if (objectives[OBJ_CAT_SECURED]) return false;
+        if (currentFloor!=3||currentRoom!=3) {cout << "Incorrect floor or room, the item is not allowed to be used here."<< endl;return false;}
+        if (!objectives[OBJ_CAT_CARRIER]) {cout << "cat carrier has not yet been collected so can't be used."<< endl;return false;}
+        if (objectives[OBJ_CAT_SECURED]) {cout << "the cat was already secured."<< endl;return false;}
         objectives[OBJ_CAT_SECURED]=true;
         applyScoreDelta(score,SCORE_SECURE_CAT);
         break;
     case ENT_CABINET_TRAIN_KEY:
-        if (currentFloor!=5||currentRoom!=2) return false;
-        if (!(objectives[OBJ_CABINET_UNLOCKED]&&objectives[OBJ_PASSENGER_RESCUED]&&objectives[OBJ_CAT_SECURED])) return false;
-        if (objectives[OBJ_TRAIN_PREPARED]) return false;
+        if (currentFloor!=5||currentRoom!=2) {cout << "Incorrect floor or room, the item is not allowed to be used here."<< endl;return false;}
+        if (!(objectives[OBJ_CABINET_UNLOCKED]&&objectives[OBJ_PASSENGER_RESCUED]&&objectives[OBJ_CAT_SECURED])) {cout << "train can't be yet prepared as one or more pre requesites (unlocking cabinet, rescuing passenger, securing cat) are not yet been completed."<< endl;return false;}
+        if (objectives[OBJ_TRAIN_PREPARED]) {cout << "the train was already prepared."<< endl;return false;}
         objectives[OBJ_TRAIN_PREPARED]=true;
         applyScoreDelta(score,SCORE_PREPARE_TRAIN);
         break;
     default:
-        return false;
+        {cout << "This item can't be used" << endl; return false;}
 }
-if (!removeItem(inventory,inventoryCount,itemSymbol)) return false;
+if (!removeItem(inventory,inventoryCount,itemSymbol)) {cout << "the item could not be used." << endl; return false;}
 applyResourceDelta(energy,time,COST_ITEM_USE_ENERGY,COST_ITEM_USE_TIME);
 return true;
 }
 bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentRoom,bool objectives[NUM_OBJECTIVES], int& score,char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int& entityCount)
 {
-    if (currentFloor!=5||currentRoom!=1) return false;
-    if (objectives[OBJ_CABINET_UNLOCKED]) return false;
-    if (!hasItem(roomEntities[currentFloor-1][currentRoom-1],entityCount,ENT_CABINET_TRAIN_KEY)) return false;
-    if (!(objectives[OBJ_CLUE_4]&&objectives[OBJ_CLUE_2]&&objectives[OBJ_CLUE_7])) return false;
-    if (!stringEquals(code,"427")) return false;
+    if (currentFloor!=5||currentRoom!=1) {cout << "the cabinet cannot be unlocked here" << endl;return false;}
+    if (objectives[OBJ_CABINET_UNLOCKED]) {cout << "the cabinet is already unloked."<< endl;return false;}
+    if (!hasItem(roomEntities[currentFloor-1][currentRoom-1],entityCount,ENT_CABINET_TRAIN_KEY)) {cout << "The cabinet does not contain the train key."<< endl;return false;}
+    if (!(objectives[OBJ_CLUE_4]&&objectives[OBJ_CLUE_2]&&objectives[OBJ_CLUE_7])) {cout << "this action will only be allowed after getting all the clue digits."<< endl;return false;}
+    if (!verifyCabinetCode(code,objectives)) {cout << "Incorrect code entered."<< endl;return false;}
     objectives[OBJ_CABINET_UNLOCKED]=true;
     applyScoreDelta(score,SCORE_CABINET_UNLOCK); 
     return true;
