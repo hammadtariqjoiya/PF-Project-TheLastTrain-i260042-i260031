@@ -3,11 +3,13 @@
 //on using primitive arrays for map parsing and verification
 #include<iostream>
 #include"viewer_iface.h"
-#include<level.h>
-#include<util.h>
+#include"level.h"
+#include"util.h"
+#include"config.h"
+#include"state.h"
 using namespace std;
-void renderDashboard(int playerFloor, int playerRoom,int energy,int time, int score,const char inventory[MAX_INVENTORY_CAPACITY],
-int inventoryCount,int emergencyTripsLeft)
+
+void renderDashboard(int playerFloor, int playerRoom,int energy,int time, int score,const char inventory[MAX_INVENTORY_CAPACITY],int inventoryCount,int emergencyTripsLeft)
 {
 	printHeader("PLAYER DASHBOARD");
 	cout<<"Current Location : F"<<playerFloor<<" - R"<<playerRoom<<endl;
@@ -30,8 +32,7 @@ int inventoryCount,int emergencyTripsLeft)
 	}
 	}
 }
-void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS]
-[ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int entityCount)
+void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int entityCount)
 { printHeader("ROOM DETAILS");
  if(floor<1||floor>NUM_FLOORS||room<1||room>ROOMS_PER_FLOOR)
  { cout<<"Invalid Player location"<<endl;
@@ -61,13 +62,13 @@ void renderAsciiBuilding(int playerFloor, int playerRoom )
 {
 	printHeader("Building Map");
 	if(playerFloor<1||playerFloor>NUM_FLOORS||playerRoom<1||playerRoom>ROOMS_PER_FLOOR)
-	 { cout<<"Player location is invalid.The current position cant be shown."<<endl;  
+	 { cout<<"Player location is invalid.The current position can't be shown."<<endl;  return;
 			  }	
 			  const char* horizontalCon[NUM_FLOORS][ROOMS_PER_FLOOR-1]={{"W","L1","D"},{"D","L1","D"},
 	{"L","W","D"},{"W","#","D"},{"D","D","W"}};
 	for(int i=NUM_FLOORS;i>=1;i--)
 	{ 
-	 cout<<"FLoor"<<i;
+	 cout<<"Floor"<<i;
 	 for(int j=1;j<=ROOMS_PER_FLOOR;j++)
 	  {
 	  	cout<<"[ F"<<i<<" -R"<<j;
@@ -90,7 +91,7 @@ void renderAsciiBuilding(int playerFloor, int playerRoom )
 	cout<<"L2:F2-R4---F4-R4---F5-R4"<<endl;
 	cout<<"Connection Legend:"<<endl;
 	cout<<"D=Door\n#=Wall\nL=Locked Door\nW=Window\nL1/L2=Lift\nS1/S2/S3=Stair"<<endl;
-	cout<<"YOU--PLayer"<<endl;
+	cout<<"YOU--Player"<<endl;
 }
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
 {

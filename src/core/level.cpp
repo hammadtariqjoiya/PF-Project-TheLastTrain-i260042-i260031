@@ -91,8 +91,7 @@ ifstream read(filename);
    read.close();
    return true;
 }
-bool loadInitialState(const char* filename,int& playerFloor,int& playerRoom,int& energy,int& time,int& score,char inventory[MAX_INVENTORY_CAPACITY],
-int& inventoryCount,bool objectives[NUM_OBJECTIVES],int& emergencyTripsLeft)
+bool loadInitialState(const char* filename,int& playerFloor,int& playerRoom,int& energy,int& time,int& score,char inventory[MAX_INVENTORY_CAPACITY],int& inventoryCount,bool objectives[NUM_OBJECTIVES],int& emergencyTripsLeft)
 {
 	if(filename==nullptr)
        return false;
@@ -106,7 +105,7 @@ int& inventoryCount,bool objectives[NUM_OBJECTIVES],int& emergencyTripsLeft)
    time=INITIAL_TIME;
    score=INITIAL_SCORE;
    inventoryCount=0;
-   emergencyTripsLeft=3;
+   emergencyTripsLeft=0;
     for(int i=0;i<NUM_OBJECTIVES;i++)
     {
     	objectives[i]=false;
