@@ -42,6 +42,7 @@ ifstream read(filename);
 	}
 	if(floor==-2)
 	 continue;
+	 if (floorPass[floor]) { read.close(); return false; }
 	 floorPass[floor]=true;
 	 for(int i=0;line[i]!='\0'&&(conn<ROOMS_PER_FLOOR-1);i++)
 	 {  
@@ -236,7 +237,7 @@ bool loadInitialState(const char* filename,int& playerFloor,int& playerRoom,int&
 	      	else
 	      	objectives[OBJ_TRAIN_PREPARED]=false;
 		  }
-		  
+		  if (objectives[OBJ_FUSE_INSTALLED] && objectives[OBJ_LIFT_PASS]) objectives[OBJ_LIFT2_ACTIVE] = true;
 	  }
 	  if(energy<0||energy>MAX_ENERGY ||time<0||time>MAX_TIME||score<0)
 	  {read.close();
