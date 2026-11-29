@@ -268,6 +268,11 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
             {
                 objectives[OBJ_MISSION_WON] = true;
                 applyScoreDelta(score,SCORE_MISSION_VICTORY);
+                if (auditCount < MAX_AUDIT_LINES)
+                {
+                    sprintf(auditLog[auditCount], "MISSION WON Energy-%d Time-%d Score-%d",energy,time,score);
+                    auditCount++;
+                }
             }
             renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
         }

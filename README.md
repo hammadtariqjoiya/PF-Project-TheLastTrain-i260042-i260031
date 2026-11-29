@@ -21,6 +21,7 @@ This project follows primitive procedural programming concepts:
 - `docs/`: Blueprint diagrams (`Project_Diagram.jpg`, `Flowchart.png`) and the console screenshot (`ConsoleUI.png`).
 
 | File | Job |
+|---|---|
 | `simulator.cpp` | the game engine: main loop and the command handlers (move, inspect, collect, use, unlock) |
 | `physics.cpp` | which rooms connect, what a move costs, safe Energy/Time changes, inventory |
 | `switches.cpp` | lifts, the locked door, the fuse and the cabinet code |
@@ -51,6 +52,7 @@ Always run from the **project's main folder** (the file paths are relative):
 
 ## 🔷 Commands
 | Command | What it does | Cost (Energy / Time) |
+|---|---|---|
 | `move <floor> <room>` | go to a connected room, e.g. `move 3 1` | door/stairs 2/1, window 3/2, lift 4/3 |
 | `inspect` | search the room (reveals clue digits) | 1 / 1 |
 | `collect <symbol>` | pick up an item, e.g. `collect <` | 1 / 1 (+ item bonus) |
@@ -76,6 +78,7 @@ diff run1.txt run2.txt          # no output means identical   (Windows: fc run1.
 Compare `out/game_summary.txt` from the two runs the same way.
 
 | Script | Start | What it proves | Final Energy / Time / Score |
+|---|---|---|---|
 | `test_basic.txt` | F1-R1 | costs, key, locked door, fuse, lift pass | 78 / 35 / 60 |
 | `test_invalid.txt` | F1-R1 | invalid actions cost nothing | 96 / 48 / 0 |
 | `test_cap.txt` | F1-R4 | cost, then bonus, then cap at 100; only two Energy Packs | 100 / 48 / 0 |
@@ -91,6 +94,7 @@ runs is printed, and output files are overwritten (never appended).
 
 ## 🔷 Design Decisions
 | ID | Question | Our choice | Reason |
+|---|---|---|---|
 | 1 | Time start / max | Time **starts at 100** and is clamped to 0-100 (`config.h`, `initial-state.txt`) | brief: initial Time = 100, meters clamped 0-100 |
 | 2 | Start room | the player chooses; it must be inside the building | brief says `PLAYER_SELECTS` |
 | 3 | Lift 1 | rider may leave from R2 or R3 and arrive in R2 or R3 | otherwise most rooms are unreachable |
@@ -106,12 +110,14 @@ runs is printed, and output files are overwritten (never appended).
 | 14 | Save / load | free, allowed at any time | brief is silent |
 
 ## 🔷 Known Limitations
+
  Items are typed as symbols (`collect <`), not words.
  A few start rooms (F3-R2, F3-R3, F3-R4, F4-R3, F4-R4) are "trap" starts: the way out needs a key or a working lift.
  `savegame.txt` stores numbers (character codes), so it is not easy to read by eye.
+ 
 
 ## 🔷 Folder Layout
-
+```
 PF-Project-TheLastTrain-i260042-i260031/
 |-- README.md
 |-- run_all_tests.sh
@@ -121,3 +127,4 @@ PF-Project-TheLastTrain-i260042-i260031/
 |-- data/         building.txt initial-state.txt test_*.txt
 |-- out/          savegame.txt game_summary.txt   (sample run)
 |__ docs/         Project_Diagram.jpg Flowchart.png ConsoleUI.png
+```
