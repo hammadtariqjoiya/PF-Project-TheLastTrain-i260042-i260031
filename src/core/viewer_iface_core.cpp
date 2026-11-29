@@ -61,26 +61,28 @@ for(int i=0; i<entityCount;i++)
 void renderAsciiBuilding(int playerFloor, int playerRoom,const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR-1] )
 {
 	printHeader("Building Map");
+	cout<<endl;
 	if(playerFloor<1||playerFloor>NUM_FLOORS||playerRoom<1||playerRoom>ROOMS_PER_FLOOR)
 	 { cout<<"Player location is invalid.The current position can't be shown."<<endl;  return;
 			  }	
 
 	for(int i=NUM_FLOORS;i>=1;i--)
 	{ if(i==5||i==4)
-		{cout<<"[S3] ";}
+		{cout<<"[S3]    ";}
 		else if(i==3)
-		{cout<<"[S2] ";}
+		{cout<<"[S2]    ";}
 		else if(i==2)
 		{cout<<"[S2/S1] ";}
-		else{
-			cout<<"[S1] ";
+		else if(i==1)
+		 cout<<"[S1]    ";
+   else{ cout<<"        ";	
 		}
 	 cout<<"Floor "<<i<<" ";
 	 for(int j=1;j<=ROOMS_PER_FLOOR;j++)
 	  {
 	  	cout<<"[ F"<<i<<" -R"<<j;
 	  	if(i==playerFloor&&j==playerRoom)
-	  	{  cout<<"(YOU)";
+	  	{  cout<<" (YOU) ";
 		  }
 	  	cout<<" ]";
 	  	if(j<ROOMS_PER_FLOOR)
@@ -91,7 +93,9 @@ void renderAsciiBuilding(int playerFloor, int playerRoom,const char horizontalCo
 	  }
 	  }if(i==2 || i==4 || i==5)
 	    cout<<"  L2";
-	  cout<<endl;
+		else
+		cout<<"    ";
+	  cout<<"\n"<<endl;
 	}
 	cout<<"Vertical connection:"<<endl;
 	cout<<"S1:F1-R1----F2-R1"<<endl;
