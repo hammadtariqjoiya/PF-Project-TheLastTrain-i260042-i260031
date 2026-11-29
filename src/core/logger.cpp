@@ -76,7 +76,7 @@ bool loadGameStateFromFile(const char* filename, int& playerFloor,int& playerRoo
 	if(!load.getline(line,MAX_LINE_LEN))
 	return false;
 	trimWhitespace(line);
-	if(strcmp(line,"LAST_TRAIN_SAVED")!=0)
+	if(stringEquals(line,"LAST_TRAIN_SAVED")!=0)
 	return false;
 	int t_playerFloor ,t_playerRoom,t_energy,t_time,t_score;
 	int t_inventory[MAX_INVENTORY_CAPACITY];
@@ -107,9 +107,9 @@ bool loadGameStateFromFile(const char* filename, int& playerFloor,int& playerRoo
 	if(!load)
 	{ return false;
 	}
-	int extra;
+	{char extra;
 	if(load>>extra)
-	return false;
+	return false;}
 	if(t_playerFloor<1||t_playerFloor>NUM_FLOORS||t_playerRoom<1||t_playerRoom>ROOMS_PER_FLOOR
 		||t_energy<0||t_energy>MAX_ENERGY||t_time<0||t_time>MAX_TIME||t_inventoryCount<0||t_inventoryCount>MAX_INVENTORY_CAPACITY
 		||t_emergencyTripsLeft<0||t_emergencyTripsLeft>3)
