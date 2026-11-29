@@ -30,7 +30,8 @@ ifstream read(filename);
    }
    char line[MAX_LINE_LEN];
    bool floorPass[NUM_FLOORS]={false};
-   while(read.getline(line,MAX_LINE_LEN))
+   int floorsRead=0;
+   while(read.getline(line,MAX_LINE_LEN)&&floorsRead<NUM_FLOORS)
    { 
    	 int floor=-2;
    	 int conn=0;
@@ -39,10 +40,10 @@ ifstream read(filename);
 	 if(line[i]=='F'&&(line[i+1]>='1'&&line[i+1]<='5'))
    	   {
 	   floor=line[i+1]-'1';
-	break;}
-	}
+	 break;}
+	 }
 	 if(floor==-2) continue;
-	 if (floorPass[floor]) { read.close(); return false; }
+	 if (floorPass[floor]) { read.close();return false; }
 	 floorPass[floor]=true;
 	 for(int i=0;line[i]!='\0'&&(conn<ROOMS_PER_FLOOR-1);i++)
 	 {  
@@ -90,6 +91,7 @@ ifstream read(filename);
 			}
 		}
 	  }
+	  floorsRead++;
    } 
    for(int i=0;i<NUM_FLOORS;i++)
    {
@@ -163,7 +165,7 @@ bool loadInitialState(const char* filename,int& playerFloor,int& playerRoom,int&
 		 v++;
 	}
 	}val[v]='\0';
-	  if(stringEquals(key,"INITIAL_ENERGY")==0)
+	  if(stringEquals(key,"INITIAL_ENERGY"))
 	  {    if(val[0]=='\0')
 		{	read.close();
 			return false;}
@@ -171,12 +173,13 @@ bool loadInitialState(const char* filename,int& playerFloor,int& playerRoom,int&
 			
 	      for(int i=0;val[i]!='\0';i++)
 	      { if(val[i]<'0'||val[i]>'9')
-			{read.close();
+			{  
+				read.close();
 			return false;}
 	      	energy=10*energy+(val[i]-'0');
 		  }
 	  }
-	  else if(stringEquals(key,"INITIAL_TIME")==0)
+	  else if(stringEquals(key,"INITIAL_TIME"))
 	  { time=0;
 		if (val[0] == '\0') { read.close(); return false; }
 	      for(int i=0;val[i]!='\0';i++)
@@ -185,7 +188,7 @@ bool loadInitialState(const char* filename,int& playerFloor,int& playerRoom,int&
 	      	time=10*time+(val[i]-'0');
 		  }
 	  }
-	  else if(stringEquals(key,"INITIAL_SCORE")==0)
+	  else if(stringEquals(key,"INITIAL_SCORE"))
 	  { score=0;
 		if (val[0] == '\0') { read.close(); return false; }
 	      for(int i=0;val[i]!='\0';i++)
@@ -195,56 +198,58 @@ bool loadInitialState(const char* filename,int& playerFloor,int& playerRoom,int&
 	      	score=10*score+(val[i]-'0');
 		  }
 	  }
-	  if(stringEquals(key,"PASSENGER_RESCUED")==0)
+	  if(stringEquals(key,"PASSENGER_RESCUED"))
 	  { if(val[0]=='Y')
 	      	objectives[OBJ_PASSENGER_RESCUED]=true;
 	      	else
 	      	objectives[OBJ_PASSENGER_RESCUED]=false;
 		  }
-	  if(stringEquals(key,"CAT_RESCUED")==0)
+	  if(stringEquals(key,"CAT_RESCUED"))
 	  { if(val[0]=='Y')
 	      	objectives[OBJ_CAT_SECURED]=true;
 	      	else
 	      	objectives[OBJ_CAT_SECURED]=false;
 		  }
-	  if(stringEquals(key,"CABINET_UNLOCKED")==0)
+	  if(stringEquals(key,"CABINET_UNLOCKED"))
 	  { if(val[0]=='Y')
 	      	objectives[OBJ_CABINET_UNLOCKED]=true;
 	      	else
 	      	objectives[OBJ_CABINET_UNLOCKED]=false;
 		  }
-	   if(stringEquals(key,"TRAIN_KEY_COLLECTED")==0)
+	   if(stringEquals(key,"TRAIN_KEY_COLLECTED"))
 	  { if(val[0]=='Y')
 	      	objectives[OBJ_TRAIN_KEY]=true;
 	      	else
 	      	objectives[OBJ_TRAIN_KEY]=false;
 		  }
-	 if(stringEquals(key,"FUSE_INSTALLED")==0)
+	 if(stringEquals(key,"FUSE_INSTALLED"))
 	  { if(val[0]=='Y')
 	      	objectives[OBJ_FUSE_INSTALLED]=true;
 	      	else
 	      	objectives[OBJ_FUSE_INSTALLED]=false;
 		  }
- if(stringEquals(key,"LIFT_PASS_COLLECTED")==0)
+ if(stringEquals(key,"LIFT_PASS_COLLECTED"))
 	  { if(val[0]=='Y')
 	      	objectives[OBJ_LIFT_PASS]=true;
 	      	else
 	      	objectives[OBJ_LIFT_PASS]=false;
 		  }
-		  if(stringEquals(key,"TRAIN_PREPARED")==0)
+		  if(stringEquals(key,"TRAIN_PREPARED"))
 	  { if(val[0]=='Y')
 	      	objectives[OBJ_TRAIN_PREPARED]=true;
 	      	else
 	      	objectives[OBJ_TRAIN_PREPARED]=false;
 		  }
 		  if (objectives[OBJ_FUSE_INSTALLED] && objectives[OBJ_LIFT_PASS]) objectives[OBJ_LIFT2_ACTIVE] = true;
-	  }
-	  if(energy<0||energy>MAX_ENERGY ||time<0||time>MAX_TIME||score<0)
-	  {read.close();
-	  return false;}
-	  read.close();
-	  return true;
-		}
+    }
+    if (energy < 0 || energy > MAX_ENERGY || time < 0 || time > MAX_TIME || score < 0)
+    {
+        read.close();
+        return false;
+    }
+    read.close();
+    return true;
+}
 bool validateStartingRoom(int startFloor,int startRoom,const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR-1])
 { 
 	if(startFloor<1||startFloor>NUM_FLOORS)
