@@ -3,6 +3,7 @@
 #include<fstream>
 #include<cstring>
 #include"level.h"
+#include"physics.h"
 using namespace std;
 bool loadBuildingMap(const char* filename,char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR-1],char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 { if(filename==nullptr)
@@ -253,9 +254,24 @@ bool validateStartingRoom(int startFloor,int startRoom,const char horizontalConn
 	if(startRoom<1||startRoom>ROOMS_PER_FLOOR)
     	{return false;
       	}
-		(void)horizontalConn;
-	return true;
-	
+char inventory[MAX_INVENTORY_CAPACITY]={0};
+int inCount=0;
+int emergencyTrip=0;
+bool lift2=false;
+for(int i=1;i<NUM_FLOORS;i++)
+{ for(int j=1;j<ROOMS_PER_FLOOR;j++)
+{if(i==startFloor&&j==startRoom)
+     continue;
+	 char conn=CONN_NONE;
+	 if(isDirectlyConnected(startFloor,startRoom,i,j,horizontalConn,conn))
+	 	{    
+			if(canTraverse(i,j,conn,inventory,inCount,emergencyTrip,lift2))
+			{
+				return true;
+			}
+		}
+	}
+} return false;
 }
 const char* getEntityName(char entitySymbol)
 {
