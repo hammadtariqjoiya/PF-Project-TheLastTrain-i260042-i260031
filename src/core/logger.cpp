@@ -5,11 +5,7 @@
 #include<fstream>
 #include<iostream>
 using namespace std;
-bool saveGameStateToFile(const char* filename, int playerFloor,int playerRoom,int
-	energy,int time,int score, const char inventory[MAX_INVENTORY_CAPACITY],int inventoryCount
-	,const bool objectives[NUM_OBJECTIVES],int emergencyTripsLeft, const char roomEntities[
-	NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],const int entityCounts[NUM_FLOORS][
-	ROOMS_PER_FLOOR] )
+bool saveGameStateToFile(const char* filename, int playerFloor,int playerRoom,int energy,int time,int score, const char inventory[MAX_INVENTORY_CAPACITY],int inventoryCount,const bool objectives[NUM_OBJECTIVES],int emergencyTripsLeft, const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],const int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR] )
 	{
 		if(filename==nullptr)
 		{return false;
@@ -58,11 +54,7 @@ bool saveGameStateToFile(const char* filename, int playerFloor,int playerRoom,in
 
 	return true;
 	}
-bool loadGameStateFromFile(const char* filename, int& playerFloor,int& playerRoom,int&
-	energy,int& time,int& score,char inventory[MAX_INVENTORY_CAPACITY],int& inventoryCount
-	,bool objectives[NUM_OBJECTIVES],int& emergencyTripsLeft, char roomEntities[
-	NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int entityCounts[NUM_FLOORS][
-	ROOMS_PER_FLOOR] )
+bool loadGameStateFromFile(const char* filename, int& playerFloor,int& playerRoom,int&energy,int& time,int& score,char inventory[MAX_INVENTORY_CAPACITY],int& inventoryCount,bool objectives[NUM_OBJECTIVES],int& emergencyTripsLeft, char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR] )
 {
 	if(filename==nullptr)
 	{ 
@@ -76,7 +68,7 @@ bool loadGameStateFromFile(const char* filename, int& playerFloor,int& playerRoo
 	if(!load.getline(line,MAX_LINE_LEN))
 	return false;
 	trimWhitespace(line);
-	if(stringEquals(line,"LAST_TRAIN_SAVED")!=0)
+	if(stringEquals(line,"LAST_TRAIN_SAVED"))
 	return false;
 	int t_playerFloor ,t_playerRoom,t_energy,t_time,t_score;
 	int t_inventory[MAX_INVENTORY_CAPACITY];
@@ -162,8 +154,7 @@ bool loadGameStateFromFile(const char* filename, int& playerFloor,int& playerRoo
 	}
 	return true;
 }
-void writeGameSummaryReport(const char*filename,int score,int remainingEnergy,int
-remainingTime,const bool objectives[NUM_OBJECTIVES],bool victory,const char* const* auditLog,int auditCount)
+void writeGameSummaryReport(const char*filename,int score,int remainingEnergy,int remainingTime,const bool objectives[NUM_OBJECTIVES],bool victory,const char* const* auditLog,int auditCount)
 {
 	if(filename==nullptr)
 	{ return;

@@ -65,7 +65,7 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
         cout << "Wrong Player Room is entered" << endl;
     }
     {
-        clearScreen();
+        
         renderDashboard(playerFloor,playerRoom,energy,time,score,inventory,inventoryCount,emergencyTripsLeft);
         renderAsciiBuilding(playerFloor,playerRoom,horizontalConn);
         char inputLine[MAX_LINE_LEN];
@@ -86,8 +86,10 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
             {
                 command[i]=toupper(command[i]);
             }
+            clearScreen();
             if (stringEquals(command, "MOVE"))
             {
+                clearScreen();
                 while (inputLine[i] == ' ') i++;
                 if (inputLine[i]=='\0'||inputLine[i+2]=='\0') {cout << "Wrong Input" << endl; continue;}
                 int targetFloor = inputLine[i] - '0';
@@ -107,6 +109,7 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
             }
             else if (stringEquals(command, "INSPECT"))
             {
+                clearScreen();
                 handleInspectCommand(playerFloor, playerRoom, energy, time,roomEntities, entityCounts[playerFloor - 1][playerRoom - 1],objectives, score);
                 if (auditCount < MAX_AUDIT_LINES)
                 {
@@ -116,6 +119,7 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
             }
             else if (stringEquals(command, "COLLECT"))
             {
+                clearScreen();
                 while (inputLine[i] == ' ') i++;
                 if (inputLine[i] == '\0' || inputLine[i + 1] != '\0') { cout << "Wrong Input" << endl; continue; }
                 char item = inputLine[i];
@@ -129,6 +133,7 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
             }
             else if (stringEquals(command, "USE"))
             {
+                clearScreen();
                 while (inputLine[i] == ' ') i++;
                 if (inputLine[i] == '\0' || inputLine[i + 1] != '\0') { cout << "Wrong Input" << endl; continue; }
                 char item = inputLine[i];
@@ -141,6 +146,7 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
             }
             else if (stringEquals(command, "UNLOCK"))
             {
+                clearScreen();
                 while (inputLine[i]==' ') i++;
                 const char* code = inputLine + i;
                 if (handleUnlockCabinetCommand(code, playerFloor, playerRoom, objectives, score,roomEntities, entityCounts[playerFloor - 1][playerRoom - 1]))
@@ -168,8 +174,6 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
                 << ENT_ENERGY_PACK << "=" << getEntityName(ENT_ENERGY_PACK) << ", "<< endl 
                 << ENT_EMERGENCY_TOOLKIT << "=" << getEntityName(ENT_EMERGENCY_TOOLKIT) << ", "<< endl 
                 << ENT_OBSERVATION_TOKEN << "=" << getEntityName(ENT_OBSERVATION_TOKEN) << endl;
-                renderObjectivesChecklist(objectives);
-                renderRoomDetails(playerFloor, playerRoom, roomEntities, entityCounts[playerFloor-1][playerRoom-1]);
                 if (auditCount < MAX_AUDIT_LINES)
                 {
                     strcpy(auditLog[auditCount], "Display HELP");
@@ -200,6 +204,7 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
             }
             else if (stringEquals(command, "MAP"))
             {
+                clearScreen();
                 renderAsciiBuilding(playerFloor,playerRoom,horizontalConn);
                 if (auditCount < MAX_AUDIT_LINES)
                 {
@@ -210,7 +215,7 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
             }
             else if (stringEquals(command, "SAVE"))
             {
-                saveGameStateToFile("out/savegame.txt",playerFloor, playerRoom,energy, time, score,inventory,inventoryCount,objectives,emergencyTripsLeft,roomEntities,entityCounts);
+                if(saveGameStateToFile("out/savegame.txt",playerFloor, playerRoom,energy, time, score,inventory,inventoryCount,objectives,emergencyTripsLeft,roomEntities,entityCounts)) cout << "Game Saved!" << endl;
                 if (auditCount < MAX_AUDIT_LINES)
                 {
                     strcpy(auditLog[auditCount], "Game Saved");
@@ -220,10 +225,30 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
             }
             else if (stringEquals(command, "LOAD"))
             {
-                loadGameStateFromFile("out/savegame.txt",playerFloor,playerRoom, energy,time,score,inventory, inventoryCount,objectives, emergencyTripsLeft,roomEntities,entityCounts);
+                if (loadGameStateFromFile("out/savegame.txt",playerFloor,playerRoom, energy,time,score,inventory, inventoryCount,objectives, emergencyTripsLeft,roomEntities,entityCounts)) cout << "Game loaded!" << endl;
                 if (auditCount < MAX_AUDIT_LINES)
                 {
                     strcpy(auditLog[auditCount], "Game Loaded");
+                    auditCount++;
+                }
+            }
+            else if (stringEquals(command, "ROOM"))
+            {
+                clearScreen();
+                renderRoomDetails(playerFloor, playerRoom, roomEntities, entityCounts[playerFloor-1][playerRoom-1]);
+                if (auditCount < MAX_AUDIT_LINES)
+                {
+                    strcpy(auditLog[auditCount], "Display Room");
+                    auditCount++;
+                }
+            }
+            else if (stringEquals(command, "OBJECTIVES"))
+            {
+                clearScreen();
+                renderObjectivesChecklist(objectives);
+                if (auditCount < MAX_AUDIT_LINES)
+                {
+                    strcpy(auditLog[auditCount], "Display Objectives");
                     auditCount++;
                 }
             }
@@ -237,12 +262,11 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
                 objectives[OBJ_MISSION_WON] = true;
                 applyScoreDelta(score,SCORE_MISSION_VICTORY);
             }
-            clearScreen();
             renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
         }
     }
     if (!objectives[OBJ_MISSION_WON]) objectives[OBJ_MISSION_FAILED]=true;
-    clearScreen();
+    
     renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
     renderObjectivesChecklist(objectives);
     writeGameSummaryReport("./out/game_summary.txt",score,energy,time,objectives,objectives[OBJ_MISSION_WON],auditLog,auditCount); 
@@ -280,7 +304,7 @@ bool handleInspectCommand(int currentFloor, int currentRoom,int& energy, int& ti
         for (int i=0;i<entityCount;i++)
         {
             char sym=roomEntities[currentFloor-1][currentRoom-1][i];
-            cout << getEntityName(sym) << endl;
+            cout << getEntityName(sym) << "( " << sym << ")" << endl;
             switch (sym)
             {
                 case ENT_CLUE_4:
