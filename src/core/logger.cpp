@@ -1,6 +1,8 @@
 
 // File persistence for savegame.txt and game_summary.txt using primitive variables
 #include"logger.h"
+#include"state.h"
+#include"config.h"
 #include"util.h"
 #include<fstream>
 #include<iostream>
@@ -28,7 +30,7 @@ bool saveGameStateToFile(const char* filename, int playerFloor,int playerRoom,in
 		write<<playerFloor<<" "<<playerRoom<<" "<<energy<<" "<<time<<" "<<score<<" "<<inventoryCount<<endl;
 		for(int i=0;i<MAX_INVENTORY_CAPACITY;i++)
 		{
-			write<<(i<inventoryCount?(int)inventory[i]:0)<<" ";
+			write<<(i<inventoryCount?(int)inventory[i]:ENT_NONE)<<" ";
 		}
 		write<<endl;
 		write<<emergencyTripsLeft<<endl;
@@ -42,7 +44,7 @@ bool saveGameStateToFile(const char* filename, int playerFloor,int playerRoom,in
 		{ write<<entityCounts[i][j]<<" ";
 		for(int k=0;k<MAX_ENTITIES_PER_ROOM;k++)
 		  { 
-		   write<<(k<entityCounts[i][j]?(int)roomEntities[i][j][k]:0) << " ";
+		   write<<(k<entityCounts[i][j]?(int)roomEntities[i][j][k]:ENT_NONE) << " ";
 		  }write<<endl;
         }
 	}
@@ -68,7 +70,7 @@ bool loadGameStateFromFile(const char* filename, int& playerFloor,int& playerRoo
 	if(!load.getline(line,MAX_LINE_LEN))
 	return false;
 	trimWhitespace(line);
-	if(stringEquals(line,"LAST_TRAIN_SAVED"))
+	if(!stringEquals(line,"LAST_TRAIN_SAVED"))
 	return false;
 	int t_playerFloor ,t_playerRoom,t_energy,t_time,t_score;
 	int t_inventory[MAX_INVENTORY_CAPACITY];
@@ -122,7 +124,7 @@ bool loadGameStateFromFile(const char* filename, int& playerFloor,int& playerRoo
 	    return false;
 	   for(int k=0;k<MAX_ENTITIES_PER_ROOM;k++)
 	    { 	char c=(char)t_roomEntities[i][j][k];
-		if(c!=ENT_NONE && c!= ENT_MASTER_KEY  && c!=ENT_ENERGY_PACK && c!=ENT_EMERGENCY_TOOLKIT && c!=ENT_CLUE_4  && c!=ENT_FUSE && c!=ENT_CAT && c!=ENT_CONTROL_PANEL && c!=ENT_LIFT_PASS  && c!=ENT_PASSENGER && c!= ENT_MEDICAL_KIT && c!=ENT_EMERGENCY_CARD && c!= ENT_CLUE_2 && c!= ENT_CLUE_7 && c!= ENT_CABINET_TRAIN_KEY && c!= ENT_CAT_CARRIER && c!=ENT_OBSERVATION_TOKEN)
+		if(!(c==ENT_NONE && c== ENT_MASTER_KEY  && c==ENT_ENERGY_PACK && c==ENT_EMERGENCY_TOOLKIT && c==ENT_CLUE_4  && c==ENT_FUSE && c==ENT_CAT && c==ENT_CONTROL_PANEL && c==ENT_LIFT_PASS  && c==ENT_PASSENGER && c== ENT_MEDICAL_KIT && c==ENT_EMERGENCY_CARD && c== ENT_CLUE_2 && c== ENT_CLUE_7 && c== ENT_CABINET_TRAIN_KEY && c== ENT_CAT_CARRIER && c==ENT_OBSERVATION_TOKEN))
 	     return false;
 		}
 	}

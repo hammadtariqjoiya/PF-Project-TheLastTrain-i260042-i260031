@@ -1,4 +1,6 @@
 #include "physics.h"
+#include"state.h"
+#include"config.h"
 #include "switches.h"
 #include "util.h"
 

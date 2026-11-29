@@ -1,6 +1,8 @@
 #include "switches.h"
 #include "physics.h"
 #include <cstring>
+#include"state.h"
+#include"config.h"
 
 // Door lock mechanics, lifts, and cabinet verification without structures
 bool canUseLift1(int fromFloor, int toFloor)
