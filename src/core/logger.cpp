@@ -3,7 +3,6 @@
 #include"logger.h"
 #include"util.h"
 #include<fstream>
-#include<cstring>
 #include<iostream>
 using namespace std;
 bool saveGameStateToFile(const char* filename, int playerFloor,int playerRoom,int
@@ -33,7 +32,7 @@ bool saveGameStateToFile(const char* filename, int playerFloor,int playerRoom,in
 		write<<playerFloor<<" "<<playerRoom<<" "<<energy<<" "<<time<<" "<<score<<" "<<inventoryCount<<endl;
 		for(int i=0;i<MAX_INVENTORY_CAPACITY;i++)
 		{
-			write<<(int)inventory[i]<<" ";
+			write<<(i<inventoryCount?(int)inventory[i]:0)<<" ";
 		}
 		write<<endl;
 		write<<emergencyTripsLeft<<endl;
@@ -47,7 +46,7 @@ bool saveGameStateToFile(const char* filename, int playerFloor,int playerRoom,in
 		{ write<<entityCounts[i][j]<<" ";
 		for(int k=0;k<MAX_ENTITIES_PER_ROOM;k++)
 		  { 
-		   write<<(int)roomEntities[i][j][k]<<" ";
+		   write<<(k<entityCounts[i][j]?(int)roomEntities[i][j][k]:0) << " ";
 		  }write<<endl;
         }
 	}
@@ -136,6 +135,8 @@ bool loadGameStateFromFile(const char* filename, int& playerFloor,int& playerRoo
 		}
 	}
 	}
+	char extra;
+	if (load >> extra) return false;
 	playerFloor=t_playerFloor;
 	playerRoom=t_playerRoom;
 	energy=t_energy;

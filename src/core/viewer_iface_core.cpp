@@ -80,7 +80,7 @@ void renderAsciiBuilding(int playerFloor, int playerRoom )
 	  { 
 	  cout<<"  "<<horizontalCon[i-1][j-1]<<"  ";
 	  }
-	  }if(i==1 || i==3 || i==4)
+	  }if(i==2 || i==4 || i==5)
 	    cout<<"  L2";
 	  cout<<endl;
 	}
