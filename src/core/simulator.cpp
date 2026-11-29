@@ -8,7 +8,6 @@
 #include "util.h"
 #include "level.h"
 #include <iostream>
-#include <string.h>
 using namespace std;
 // Modular simulation loop using primitive variables
 void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int& score,char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft,char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
@@ -262,7 +261,7 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
             }
             else 
             { 
-                cout << "Unknown command. Type HELP for commands." << endl;
+                cout << "Unknown command. Type HELP to visit Game Manual." << endl;
                 continue; 
             }
             if (playerFloor==5&&playerRoom==2&&objectives[OBJ_CAT_SECURED]&&objectives[OBJ_PASSENGER_RESCUED]&&objectives[OBJ_TRAIN_PREPARED])
