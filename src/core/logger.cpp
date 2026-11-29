@@ -101,9 +101,7 @@ bool loadGameStateFromFile(const char* filename, int& playerFloor,int& playerRoo
 	if(!load)
 	{ return false;
 	}
-	{char extra;
-	if(load>>extra)
-	return false;}
+	
 
 	if(t_playerFloor<1||t_playerFloor>NUM_FLOORS||t_playerRoom<1||t_playerRoom>ROOMS_PER_FLOOR
 		||t_energy<0||t_energy>MAX_ENERGY||t_time<0||t_time>MAX_TIME||t_inventoryCount<0||t_inventoryCount>MAX_INVENTORY_CAPACITY
