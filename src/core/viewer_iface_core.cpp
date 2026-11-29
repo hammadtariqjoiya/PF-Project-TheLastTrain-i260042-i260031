@@ -63,7 +63,7 @@ void renderAsciiBuilding(int playerFloor, int playerRoom,const char horizontalCo
 	printHeader("Building Map");
 	cout<<endl;
 	if(playerFloor<1||playerFloor>NUM_FLOORS||playerRoom<1||playerRoom>ROOMS_PER_FLOOR)
-	 { cout<<"Player location is invalid.The current position can't be shown."<<endl;  return;
+	 { cout<<"Player location is invalid!"<<endl;  return;
 			  }	
 
 	for(int i=NUM_FLOORS;i>=1;i--)

@@ -264,8 +264,8 @@ char inventory[MAX_INVENTORY_CAPACITY]={0};
 int inCount=0;
 int emergencyTrip=0;
 bool lift2=false;
-for(int i=1;i<NUM_FLOORS;i++)
-{ for(int j=1;j<ROOMS_PER_FLOOR;j++)
+for(int i=1;i<=NUM_FLOORS;i++)
+{ for(int j=1;j<=ROOMS_PER_FLOOR;j++)
 {if(i==startFloor&&j==startRoom)
      continue;
 	 char conn=CONN_NONE;

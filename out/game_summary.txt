@@ -1,0 +1,78 @@
+THE LAST TRAIN -GAME SUMMARY REPORT
+===================================
+
+RESULT : VICTORY
+FINAL SCORE : 500
+REMAINING ENERGY : 4
+REMAINING TIME : 1
+
+OBJECTIVES LIST 
+====================================
+
+[o]MASTER KEY COLLECTED
+[o]CLUE 4 COLLECTED
+[o]CLUE 2 COLLECTED
+[o]CLUE 7 COLLECTED
+[o]CABINET UNLOCKED
+[o]TRAIN KEY COLLECTED
+[ ]FUSE COLLECTED
+[ ]FUSE INSTALLED
+[o]LIFT PASS COLLECTED
+[ ]LIFT TWO STARTED
+[o]PASSENGER RESCUED
+[o]CAT CARRIER COLLECTED
+[o]CAT SECURED
+[o]TRAIN PREPARED
+[o]MISSION WON
+[ ]MISSION FAIL
+
+SESSION AUDIT
+========================================
+Inspected F5-R1 | Energy-99 Time-49 Score-10
+Moved from F5-R1 to F4-R1 | Energy-97 Time-48 Score-10
+Moved from F4-R1 to F4-R2 | Energy-94 Time-46 Score-10
+Collected Medical Kit | Energy-93 Time-45 Score-10
+Collected Emergency Card | Energy-92 Time-44 Score-10
+Moved from F4-R2 to F4-R1 | Energy-89 Time-42 Score-10
+Used Medical Kit | Energy-88 Time-41 Score-110
+Moved from F4-R1 to F5-R1 | Energy-86 Time-40 Score-110
+Moved from F5-R1 to F5-R2 | Energy-84 Time-39 Score-110
+Moved from F5-R2 to F5-R3 | Energy-82 Time-38 Score-110
+Saved Game | Energy-82 Time-38 Score-110
+Collected Cat Carrier | Energy-81 Time-37 Score-110
+Moved from F5-R3 to F5-R4 | Energy-78 Time-35 Score-110
+Collected Observation Token | Energy-77 Time-49 Score-110
+Moved from F5-R4 to F4-R4 | Energy-73 Time-46 Score-110
+Moved from F4-R4 to F4-R3 | Energy-71 Time-45 Score-110
+Inspected F4-R3 | Energy-70 Time-44 Score-120
+Moved from F4-R3 to F4-R4 | Energy-68 Time-43 Score-120
+Moved from F4-R4 to F2-R4 | Energy-64 Time-40 Score-120
+Moved from F2-R4 to F2-R3 | Energy-62 Time-39 Score-120
+Moved from F2-R3 to F1-R2 | Energy-58 Time-36 Score-120
+Collected Master Key | Energy-57 Time-35 Score-130
+Moved from F1-R2 to F1-R1 | Energy-54 Time-33 Score-130
+Moved from F1-R1 to F2-R1 | Energy-52 Time-32 Score-130
+Moved from F2-R1 to F3-R1 | Energy-50 Time-31 Score-130
+Moved from F3-R1 to F3-R2 | Energy-48 Time-30 Score-130
+Inspected F3-R2 | Energy-47 Time-29 Score-140
+Moved from F3-R2 to F3-R3 | Energy-44 Time-27 Score-140
+Used Cat Carrier | Energy-43 Time-26 Score-240
+Moved from F3-R3 to F3-R4 | Energy-41 Time-25 Score-240
+Collected Lift Pass | Energy-40 Time-24 Score-260
+Moved from F3-R4 to F3-R3 | Energy-38 Time-23 Score-260
+Moved from F3-R3 to F3-R2 | Energy-35 Time-21 Score-260
+Moved from F3-R2 to F3-R1 | Energy-33 Time-20 Score-260
+Moved from F3-R1 to F2-R1 | Energy-31 Time-19 Score-260
+Moved from F2-R1 to F1-R1 | Energy-29 Time-18 Score-260
+Moved from F1-R1 to F1-R2 | Energy-26 Time-16 Score-260
+Moved from F1-R2 to F2-R3 | Energy-22 Time-13 Score-260
+Moved from F2-R3 to F2-R4 | Energy-20 Time-12 Score-260
+Moved from F2-R4 to F5-R4 | Energy-16 Time-9 Score-260
+Moved from F5-R4 to F5-R3 | Energy-13 Time-7 Score-260
+Moved from F5-R3 to F5-R2 | Energy-11 Time-6 Score-260
+Moved from F5-R2 to F5-R1 | Energy-9 Time-5 Score-260
+Unlocked Cabinet | Energy-8 Time-4 Score-290
+Collected Cabinet Train Key | Energy-7 Time-3 Score-300
+Moved from F5-R1 to F5-R2 | Energy-5 Time-2 Score-300
+Used Cabinet Train Key | Energy-4 Time-1 Score-400
+Mission Won | Energy-4 Time-1 Score-500

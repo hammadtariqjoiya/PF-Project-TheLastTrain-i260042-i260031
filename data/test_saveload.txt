@@ -1,0 +1,10 @@
+1
+1
+move 1 2
+collect <
+save
+move 1 1
+move 2 1
+load
+status
+quit
