@@ -80,7 +80,7 @@ void renderAsciiBuilding(int playerFloor, int playerRoom,const char horizontalCo
 	 cout<<"Floor "<<i<<" ";
 	 for(int j=1;j<=ROOMS_PER_FLOOR;j++)
 	  {
-	  	cout<<"[ F"<<i<<" -R"<<j;
+	  	cout<<"[ F"<<i<<"-R"<<j;
 	  	if(i==playerFloor&&j==playerRoom)
 	  	{  cout<<" (YOU) ";
 		  }
