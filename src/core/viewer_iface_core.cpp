@@ -58,17 +58,24 @@ for(int i=0; i<entityCount;i++)
   }
 }
 }
-void renderAsciiBuilding(int playerFloor, int playerRoom )
+void renderAsciiBuilding(int playerFloor, int playerRoom,const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR-1] )
 {
 	printHeader("Building Map");
 	if(playerFloor<1||playerFloor>NUM_FLOORS||playerRoom<1||playerRoom>ROOMS_PER_FLOOR)
 	 { cout<<"Player location is invalid.The current position can't be shown."<<endl;  return;
 			  }	
-			  const char* horizontalCon[NUM_FLOORS][ROOMS_PER_FLOOR-1]={{"W","L1","D"},{"D","L1","D"},
-	{"L","W","D"},{"W","#","D"},{"D","D","W"}};
+
 	for(int i=NUM_FLOORS;i>=1;i--)
-	{ 
-	 cout<<"Floor"<<i;
+	{ if(i==5||i==4)
+		{cout<<"[S3] ";}
+		else if(i==3)
+		{cout<<"[S2] ";}
+		elseif(i==2)
+		{cout<<"[S2/S1] ";}
+		else{
+			cout<<"[S1] ";
+		}
+	 cout<<"Floor "<<i<<" ";
 	 for(int j=1;j<=ROOMS_PER_FLOOR;j++)
 	  {
 	  	cout<<"[ F"<<i<<" -R"<<j;
@@ -77,21 +84,23 @@ void renderAsciiBuilding(int playerFloor, int playerRoom )
 		  }
 	  	cout<<" ]";
 	  	if(j<ROOMS_PER_FLOOR)
-	  { 
-	  cout<<"  "<<horizontalCon[i-1][j-1]<<"  ";
+	  {  if((i==1||i==2)&&j=2&&horizontalConn[i-1][j-1]==' ')
+	    { cout<<"  L1  ";}
+		else    
+		cout<<"  "<<horizontalConn[i-1][j-1]<<"  ";
 	  }
 	  }if(i==2 || i==4 || i==5)
 	    cout<<"  L2";
 	  cout<<endl;
 	}
-	cout<<"Vertical connection"<<endl;
+	cout<<"Vertical connection:"<<endl;
 	cout<<"S1:F1-R1----F2-R1"<<endl;
 	cout<<"S2:F2-R1----F3-R1"<<endl;
 	cout<<"S3:F4-R1----F5-R1"<<endl;
 	cout<<"L1:F1-R2/R3---F2-R2/R3"<<endl;
 	cout<<"L2:F2-R4---F4-R4---F5-R4"<<endl;
 	cout<<"Connection Legend:"<<endl;
-	cout<<"D=Door\n#=Wall\nL=Locked Door\nW=Window\nL1/L2=Lift\nS1/S2/S3=Stair"<<endl;
+	cout<<"D=Door\n#=Wall\nL=Locked Door\nW=Window\nL1/L2=Lift\nS1/S2/S3=Stairs"<<endl;
 	cout<<"YOU--Player"<<endl;
 }
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
