@@ -3,6 +3,7 @@
 #include<fstream>
 #include "util.h"
 #include"level.h"
+#include "state.h"
 #include"physics.h"
 using namespace std;
 bool loadBuildingMap(const char* filename,char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR-1],char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])

@@ -155,6 +155,7 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
             }
             else if (stringEquals(command, "HELP"))
             {
+                clearScreen();
                 cout << "HELP: \nMOVE floor room \nINSPECT \nCOLLECT itemSymbol \nUSE itemSymbol \nUNLOCK CabinetCode \nMAP \nSTATUS \nQUIT" << endl;
                 cout << "SYMBOLS: " << endl 
                 << ENT_MASTER_KEY << "=" << getEntityName(ENT_MASTER_KEY) << ", "<< endl 
@@ -188,6 +189,7 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
             }
             else if (stringEquals(command, "STATUS")||stringEquals(command, "INVENTORY"))
             {
+                clearScreen();
                 renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
                 if (auditCount < MAX_AUDIT_LINES)
                 {
@@ -208,7 +210,7 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
             }
             else if (stringEquals(command, "SAVE"))
             {
-                saveGameStateToFile("./out/savegame.txt",playerFloor, playerRoom,energy, time, score,inventory,inventoryCount,objectives,emergencyTripsLeft,roomEntities,entityCounts);
+                saveGameStateToFile("out/savegame.txt",playerFloor, playerRoom,energy, time, score,inventory,inventoryCount,objectives,emergencyTripsLeft,roomEntities,entityCounts);
                 if (auditCount < MAX_AUDIT_LINES)
                 {
                     strcpy(auditLog[auditCount], "Game Saved");
@@ -235,10 +237,12 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
                 objectives[OBJ_MISSION_WON] = true;
                 applyScoreDelta(score,SCORE_MISSION_VICTORY);
             }
+            clearScreen();
             renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
         }
     }
     if (!objectives[OBJ_MISSION_WON]) objectives[OBJ_MISSION_FAILED]=true;
+    clearScreen();
     renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
     renderObjectivesChecklist(objectives);
     writeGameSummaryReport("./out/game_summary.txt",score,energy,time,objectives,objectives[OBJ_MISSION_WON],auditLog,auditCount); 
