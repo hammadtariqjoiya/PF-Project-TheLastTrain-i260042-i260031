@@ -98,13 +98,14 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
                 if (inputLine[i]!=' ') {cout << "Wrong Input" << endl; continue;}
                 while (inputLine[i] == ' ') i++;
                 int targetRoom  = inputLine[i] - '0';
+                int t_auditFloor=playerFloor,t_auditRoom=playerRoom;
                 if (targetRoom<0||targetRoom>9|| inputLine[i + 1] != '\0'){cout << "Wrong Input" << endl; continue;}
                 if (targetFloor<1||targetFloor>NUM_FLOORS||targetRoom>ROOMS_PER_FLOOR||targetRoom<1) {cout << "Wrong Input" << endl; continue;}
                 if(handleMoveCommand(targetFloor, targetRoom, playerFloor, playerRoom,energy, time, horizontalConn, inventory, inventoryCount,emergencyTripsLeft, objectives[OBJ_LIFT2_ACTIVE]))
                 {
                     if (auditCount < MAX_AUDIT_LINES)
                     {
-                        sprintf(auditLog[auditCount], "Moved from F%d-R%d to F%d-R%d | Energy-%d Time-%d Score-%d",playerFloor,playerRoom,targetFloor,targetRoom,energy,time,score);
+                        sprintf(auditLog[auditCount], "Moved from F%d-R%d to F%d-R%d | Energy-%d Time-%d Score-%d",t_auditFloor,t_auditRoom,targetFloor,targetRoom,energy,time,score);
                         auditCount++;
                     }
                 }
@@ -116,7 +117,7 @@ void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int
                 {
                     if (auditCount < MAX_AUDIT_LINES)
                     {
-                        sprintf(auditLog[auditCount], "Inpected F%d-R%d | Energy-%d Time-%d Score-%d",playerFloor,playerRoom,energy,time,score);
+                        sprintf(auditLog[auditCount], "Inspected F%d-R%d | Energy-%d Time-%d Score-%d",playerFloor,playerRoom,energy,time,score);
                         auditCount++;
                     }    
                 }

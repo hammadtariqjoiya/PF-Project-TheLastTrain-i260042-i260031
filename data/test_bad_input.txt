@@ -1,0 +1,25 @@
+0
+9
+abc
+
+1
+1
+
+blah
+move
+move x y
+move 9 9
+move -1 2
+move 1
+move 1 2 3
+collect
+collect zz
+collect <
+use
+use q
+unlock
+unlock 000
+unlock 427
+load
+status
+quit
