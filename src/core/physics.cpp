@@ -10,7 +10,7 @@ bool isDirectlyConnected(int fromF, int fromR, int toF, int toR,const char horiz
 
     if (fromF==toF)
     {
-        if (fromR==toR||toR-fromR!=1&&toR-fromR!=-1) return false;
+        if ((fromR==toR||toR-fromR!=1)&&(toR-fromR!=-1)) return false;
         int gap = (fromR < toR ? fromR : toR) - 1;
         char h = horizontalConn[toF - 1][gap];
         if (h==CONN_NONE||h==CONN_SOLID_WALL) return false;

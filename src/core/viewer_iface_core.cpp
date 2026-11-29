@@ -70,7 +70,7 @@ void renderAsciiBuilding(int playerFloor, int playerRoom,const char horizontalCo
 		{cout<<"[S3] ";}
 		else if(i==3)
 		{cout<<"[S2] ";}
-		elseif(i==2)
+		else if(i==2)
 		{cout<<"[S2/S1] ";}
 		else{
 			cout<<"[S1] ";
@@ -84,7 +84,7 @@ void renderAsciiBuilding(int playerFloor, int playerRoom,const char horizontalCo
 		  }
 	  	cout<<" ]";
 	  	if(j<ROOMS_PER_FLOOR)
-	  {  if((i==1||i==2)&&j=2&&horizontalConn[i-1][j-1]==' ')
+	  {  if((i==1||i==2)&&j==2&&horizontalConn[i-1][j-1]==' ')
 	    { cout<<"  L1  ";}
 		else    
 		cout<<"  "<<horizontalConn[i-1][j-1]<<"  ";

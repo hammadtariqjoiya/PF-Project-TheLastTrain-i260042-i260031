@@ -128,7 +128,7 @@ bool loadGameStateFromFile(const char* filename, int& playerFloor,int& playerRoo
 	{ for(int j=0;j<ROOMS_PER_FLOOR;j++)
 	{  if(t_entityCounts[i][j]<0||t_entityCounts[i][j]>MAX_ENTITIES_PER_ROOM)
 	    return false;
-	    for(int k=0;k<MAX_ENTITIES_PER_ROOM;k++)
+	   for(int k=0;k<MAX_ENTITIES_PER_ROOM;k++)
 	    { 	char c=(char)t_roomEntities[i][j][k];
 		if(c!=ENT_NONE && c!= ENT_MASTER_KEY  && c!=ENT_ENERGY_PACK && c!=ENT_EMERGENCY_TOOLKIT && c!=ENT_CLUE_4  && c!=ENT_FUSE && c!=ENT_CAT && c!=ENT_CONTROL_PANEL && c!=ENT_LIFT_PASS  && c!=ENT_PASSENGER && c!= ENT_MEDICAL_KIT && c!=ENT_EMERGENCY_CARD && c!= ENT_CLUE_2 && c!= ENT_CLUE_7 && c!= ENT_CABINET_TRAIN_KEY && c!= ENT_CAT_CARRIER && c!=ENT_OBSERVATION_TOKEN)
 	     return false;

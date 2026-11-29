@@ -1,7 +1,7 @@
 
 // Modular implementation using primitive arrays for map parsing and verification
 #include<fstream>
-#include<cstring>
+#include "util.h"
 #include"level.h"
 #include"physics.h"
 using namespace std;
@@ -41,8 +41,7 @@ ifstream read(filename);
 	   floor=line[i+1]-'1';
 	break;}
 	}
-	if(floor==-2)
-	 continue;
+	 if(floor==-2) continue;
 	 if (floorPass[floor]) { read.close(); return false; }
 	 floorPass[floor]=true;
 	 for(int i=0;line[i]!='\0'&&(conn<ROOMS_PER_FLOOR-1);i++)
@@ -164,7 +163,7 @@ bool loadInitialState(const char* filename,int& playerFloor,int& playerRoom,int&
 		 v++;
 	}
 	}val[v]='\0';
-	  if(strcmp(key,"INITIAL_ENERGY")==0)
+	  if(stringEquals(key,"INITIAL_ENERGY")==0)
 	  {    if(val[0]=='\0')
 		{	read.close();
 			return false;}
@@ -177,7 +176,7 @@ bool loadInitialState(const char* filename,int& playerFloor,int& playerRoom,int&
 	      	energy=10*energy+(val[i]-'0');
 		  }
 	  }
-	  else if(strcmp(key,"INITIAL_TIME")==0)
+	  else if(stringEquals(key,"INITIAL_TIME")==0)
 	  { time=0;
 		if (val[0] == '\0') { read.close(); return false; }
 	      for(int i=0;val[i]!='\0';i++)
@@ -186,7 +185,7 @@ bool loadInitialState(const char* filename,int& playerFloor,int& playerRoom,int&
 	      	time=10*time+(val[i]-'0');
 		  }
 	  }
-	  else if(strcmp(key,"INITIAL_SCORE")==0)
+	  else if(stringEquals(key,"INITIAL_SCORE")==0)
 	  { score=0;
 		if (val[0] == '\0') { read.close(); return false; }
 	      for(int i=0;val[i]!='\0';i++)
@@ -196,43 +195,43 @@ bool loadInitialState(const char* filename,int& playerFloor,int& playerRoom,int&
 	      	score=10*score+(val[i]-'0');
 		  }
 	  }
-	  if(strcmp(key,"PASSENGER_RESCUED")==0)
+	  if(stringEquals(key,"PASSENGER_RESCUED")==0)
 	  { if(val[0]=='Y')
 	      	objectives[OBJ_PASSENGER_RESCUED]=true;
 	      	else
 	      	objectives[OBJ_PASSENGER_RESCUED]=false;
 		  }
-	  if(strcmp(key,"CAT_RESCUED")==0)
+	  if(stringEquals(key,"CAT_RESCUED")==0)
 	  { if(val[0]=='Y')
 	      	objectives[OBJ_CAT_SECURED]=true;
 	      	else
 	      	objectives[OBJ_CAT_SECURED]=false;
 		  }
-	  if(strcmp(key,"CABINET_UNLOCKED")==0)
+	  if(stringEquals(key,"CABINET_UNLOCKED")==0)
 	  { if(val[0]=='Y')
 	      	objectives[OBJ_CABINET_UNLOCKED]=true;
 	      	else
 	      	objectives[OBJ_CABINET_UNLOCKED]=false;
 		  }
-	   if(strcmp(key,"TRAIN_KEY_COLLECTED")==0)
+	   if(stringEquals(key,"TRAIN_KEY_COLLECTED")==0)
 	  { if(val[0]=='Y')
 	      	objectives[OBJ_TRAIN_KEY]=true;
 	      	else
 	      	objectives[OBJ_TRAIN_KEY]=false;
 		  }
-	 if(strcmp(key,"FUSE_INSTALLED")==0)
+	 if(stringEquals(key,"FUSE_INSTALLED")==0)
 	  { if(val[0]=='Y')
 	      	objectives[OBJ_FUSE_INSTALLED]=true;
 	      	else
 	      	objectives[OBJ_FUSE_INSTALLED]=false;
 		  }
- if(strcmp(key,"LIFT_PASS_COLLECTED")==0)
+ if(stringEquals(key,"LIFT_PASS_COLLECTED")==0)
 	  { if(val[0]=='Y')
 	      	objectives[OBJ_LIFT_PASS]=true;
 	      	else
 	      	objectives[OBJ_LIFT_PASS]=false;
 		  }
-		  if(strcmp(key,"TRAIN_PREPARED")==0)
+		  if(stringEquals(key,"TRAIN_PREPARED")==0)
 	  { if(val[0]=='Y')
 	      	objectives[OBJ_TRAIN_PREPARED]=true;
 	      	else
