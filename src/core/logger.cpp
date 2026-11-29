@@ -182,7 +182,7 @@ void writeGameSummaryReport(const char*filename,int score,int remainingEnergy,in
 	{
 	  write<<"RESULT : DEFEAT\n";}
 	  else{
-		write<<"RESULT : QUIT\n";
+		write<<"RESULT : QUIT(not completed)\n";
 	  }
 	 write<<"FINAL SCORE : "<<score<<endl;
 	 write<<"REMAINING ENERGY : "<<remainingEnergy<<endl;
