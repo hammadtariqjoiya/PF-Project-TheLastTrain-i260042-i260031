@@ -105,7 +105,7 @@ void renderAsciiBuilding(int playerFloor, int playerRoom,const char horizontalCo
 	cout<<"L2:F2-R4---F4-R4---F5-R4"<<endl;
 	cout<<"Connection Legend:"<<endl;
 	cout<<"D=Door\n#=Wall\nL=Locked Door\nW=Window\nL1/L2=Lift\nS1/S2/S3=Stairs"<<endl;
-	cout<<"YOU--Player"<<endl;
+	cout<<"YOU--Player"<<endl<<endl;
 }
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
 {
