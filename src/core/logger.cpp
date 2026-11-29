@@ -104,16 +104,19 @@ bool loadGameStateFromFile(const char* filename, int& playerFloor,int& playerRoo
 	{char extra;
 	if(load>>extra)
 	return false;}
+
 	if(t_playerFloor<1||t_playerFloor>NUM_FLOORS||t_playerRoom<1||t_playerRoom>ROOMS_PER_FLOOR
 		||t_energy<0||t_energy>MAX_ENERGY||t_time<0||t_time>MAX_TIME||t_inventoryCount<0||t_inventoryCount>MAX_INVENTORY_CAPACITY
 		||t_emergencyTripsLeft<0||t_emergencyTripsLeft>3)
 		return false;
-	
+
 	for(int i=0;i<MAX_INVENTORY_CAPACITY;i++)
 	{ char c=(char)t_inventory[i];
 		if(c!=ENT_NONE && c!=ENT_MASTER_KEY  && c!=ENT_ENERGY_PACK && c!=ENT_EMERGENCY_TOOLKIT && c!=ENT_CLUE_4  && c!=ENT_FUSE && c!=ENT_CAT && c!=ENT_CONTROL_PANEL && c!=ENT_LIFT_PASS  && c!=ENT_PASSENGER && c!= ENT_MEDICAL_KIT && c!=ENT_EMERGENCY_CARD && c!= ENT_CLUE_2 && c!= ENT_CLUE_7 && c!= ENT_CABINET_TRAIN_KEY && c!= ENT_CAT_CARRIER && c!=ENT_OBSERVATION_TOKEN)
-	     return false;
+	    {
+		return false;}
 	}
+
 	for(int i=0;i<NUM_OBJECTIVES;i++)
 	{ if(t_objectives[i]!=0&&t_objectives[i]!=1)
 	return false;
@@ -124,8 +127,9 @@ bool loadGameStateFromFile(const char* filename, int& playerFloor,int& playerRoo
 	    return false;
 	   for(int k=0;k<MAX_ENTITIES_PER_ROOM;k++)
 	    { 	char c=(char)t_roomEntities[i][j][k];
-		if(!(c==ENT_NONE && c== ENT_MASTER_KEY  && c==ENT_ENERGY_PACK && c==ENT_EMERGENCY_TOOLKIT && c==ENT_CLUE_4  && c==ENT_FUSE && c==ENT_CAT && c==ENT_CONTROL_PANEL && c==ENT_LIFT_PASS  && c==ENT_PASSENGER && c== ENT_MEDICAL_KIT && c==ENT_EMERGENCY_CARD && c== ENT_CLUE_2 && c== ENT_CLUE_7 && c== ENT_CABINET_TRAIN_KEY && c== ENT_CAT_CARRIER && c==ENT_OBSERVATION_TOKEN))
-	     return false;
+		if(c!=ENT_NONE && c!= ENT_MASTER_KEY  && c!=ENT_ENERGY_PACK && c!=ENT_EMERGENCY_TOOLKIT && c!=ENT_CLUE_4  && c!=ENT_FUSE && c!=ENT_CAT && c!=ENT_CONTROL_PANEL && c!=ENT_LIFT_PASS  && c!=ENT_PASSENGER && c!= ENT_MEDICAL_KIT && c!=ENT_EMERGENCY_CARD && c!= ENT_CLUE_2 && c!= ENT_CLUE_7 && c!= ENT_CABINET_TRAIN_KEY && c!= ENT_CAT_CARRIER && c!=ENT_OBSERVATION_TOKEN)
+	    {cout << (int)c; 
+		return false;}
 		}
 	}
 	}
