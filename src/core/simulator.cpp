@@ -304,7 +304,7 @@ bool handleInspectCommand(int currentFloor, int currentRoom,int& energy, int& ti
         for (int i=0;i<entityCount;i++)
         {
             char sym=roomEntities[currentFloor-1][currentRoom-1][i];
-            cout << getEntityName(sym) << "( " << sym << ")" << endl;
+            cout << getEntityName(sym) << "( " << sym << " )" << endl;
             switch (sym)
             {
                 case ENT_CLUE_4:
